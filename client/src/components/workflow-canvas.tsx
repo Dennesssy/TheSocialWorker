@@ -67,13 +67,13 @@ export function WorkflowCanvas({ workflowId, nodes, onNodeSelect, onSave, onTest
   };
 
   return (
-    <PolygonCard>
-      <div className="flex items-center justify-between mb-6">
-        <h3 className="text-xl font-semibold metal-text">Visual Workflow Builder</h3>
-        <div className="flex items-center space-x-2">
+    <PolygonCard className="glass-panel">
+      <div className="flex items-center justify-between mb-8">
+        <h3 className="text-2xl font-semibold chrome-text">Visual Workflow Builder</h3>
+        <div className="flex items-center space-x-3">
           <Button 
             onClick={onSave}
-            className="polygon-clip bg-chrome-gradient text-metal-800 hover:shadow-lg"
+            className="chrome-button polygon-clip text-gray-800 hover:shadow-xl"
             size="sm"
           >
             <Save className="w-4 h-4 mr-2" />
@@ -81,7 +81,7 @@ export function WorkflowCanvas({ workflowId, nodes, onNodeSelect, onSave, onTest
           </Button>
           <Button 
             onClick={onTest}
-            className="polygon-clip bg-green-600 text-white hover:shadow-lg"
+            className="chrome-button polygon-clip bg-gradient-to-r from-green-500 to-emerald-500 text-white hover:shadow-xl"
             size="sm"
           >
             <Play className="w-4 h-4 mr-2" />
@@ -92,11 +92,10 @@ export function WorkflowCanvas({ workflowId, nodes, onNodeSelect, onSave, onTest
       
       <div 
         ref={canvasRef}
-        className="bg-metal-800 rounded-lg p-6 min-h-96 relative overflow-hidden"
+        className="bg-gray-850/50 rounded-xl p-8 min-h-96 relative overflow-hidden backdrop-blur-sm border border-gray-700"
         style={{ 
-          backgroundImage: 'radial-gradient(circle, #64748b 1px, transparent 1px)',
-          backgroundSize: '20px 20px',
-          backgroundOpacity: 0.2
+          backgroundImage: 'radial-gradient(circle, rgba(96, 165, 250, 0.1) 1px, transparent 1px)',
+          backgroundSize: '24px 24px'
         }}
       >
         {nodes.length === 0 ? (
@@ -137,34 +136,37 @@ export function WorkflowCanvas({ workflowId, nodes, onNodeSelect, onSave, onTest
               return (
                 <div
                   key={node.nodeId}
-                  className={`absolute polygon-card w-48 cursor-pointer transition-all duration-300 ${
-                    isSelected ? 'ring-2 ring-teal-400 scale-105' : 'hover:scale-105'
+                  className={`absolute w-56 cursor-pointer transition-all duration-300 ${
+                    isSelected ? 'ring-2 ring-blue-400 scale-105 shadow-2xl' : 'hover:scale-105 hover:shadow-xl'
                   }`}
                   style={{ 
                     left: position.x, 
-                    top: position.y,
-                    background: isSelected 
-                      ? 'linear-gradient(135deg, #14b8a6 0%, #0d9488 100%)'
-                      : 'linear-gradient(135deg, #475569 0%, #334155 100%)'
+                    top: position.y
                   }}
                   onClick={() => handleNodeClick(node)}
                 >
-                  <div className="p-4">
-                    <div className="flex items-center space-x-3 mb-2">
-                      <HexagonIcon className="w-8 h-8" color={color}>
-                        <Icon className="text-white text-sm" />
-                      </HexagonIcon>
-                      <div className="flex-1 min-w-0">
-                        <h4 className="font-semibold text-white truncate">{node.name}</h4>
-                        <p className="text-xs text-metal-200 truncate">{node.nodeType.split('.').pop()}</p>
+                  <div className={`polygon-card ${
+                    isSelected 
+                      ? 'bg-gradient-to-r from-blue-500/20 to-cyan-500/20' 
+                      : 'glass-panel'
+                  }`}>
+                    <div className="p-5">
+                      <div className="flex items-center space-x-4 mb-3">
+                        <HexagonIcon className="w-10 h-10" color={color} glow={isSelected}>
+                          <Icon className="text-white" />
+                        </HexagonIcon>
+                        <div className="flex-1 min-w-0">
+                          <h4 className="font-semibold text-white truncate text-lg">{node.name}</h4>
+                          <p className="text-sm text-gray-300 truncate">{node.nodeType.split('.').pop()}</p>
+                        </div>
                       </div>
-                    </div>
-                    <div className="text-xs">
-                      <div className="flex justify-between items-center">
-                        <span className="text-metal-300">Status:</span>
-                        <span className={getStatusColor(node.status || 'pending')}>
-                          {getStatusText(node.status || 'pending')}
-                        </span>
+                      <div className="text-sm">
+                        <div className="flex justify-between items-center">
+                          <span className="text-gray-400">Status:</span>
+                          <span className={getStatusColor(node.status || 'pending')}>
+                            {getStatusText(node.status || 'pending')}
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -176,14 +178,14 @@ export function WorkflowCanvas({ workflowId, nodes, onNodeSelect, onSave, onTest
 
         {/* Add Node Button */}
         <Button 
-          className="absolute bottom-4 right-4 w-12 h-12 bg-teal-metal rounded-full hover:scale-105 transition-transform animate-pulse-glow"
+          className="absolute bottom-6 right-6 w-14 h-14 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full hover:scale-110 transition-all duration-300 animate-pulse-glow shadow-2xl"
           size="icon"
           onClick={() => {
             // TODO: Implement add node functionality
             console.log('Add new node');
           }}
         >
-          <Plus className="w-6 h-6 text-white" />
+          <Plus className="w-7 h-7 text-white" />
         </Button>
       </div>
     </PolygonCard>

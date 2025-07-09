@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'wouter';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { PolygonCard, HexagonIcon } from '@/components/polygon-card';
+import { PolygonCard, HexagonIcon, ChromeButton } from '@/components/polygon-card';
 import { ChatAssistant } from '@/components/chat-assistant';
 import { WorkflowCanvas } from '@/components/workflow-canvas';
 import { ConfigurationPanel } from '@/components/configuration-panel';
@@ -23,7 +24,10 @@ import {
   Github, 
   MessageCircle,
   LogIn,
-  Rocket
+  Rocket,
+  Sparkles,
+  Cpu,
+  Zap
 } from 'lucide-react';
 import type { Workflow, WorkflowNode } from '@shared/schema';
 
@@ -111,75 +115,112 @@ export default function WorkflowBuilder() {
   };
 
   return (
-    <div className="min-h-screen bg-metal-900 text-metal-100">
+    <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 text-gray-100">
       {/* Header */}
-      <header className="relative">
-        <div className="absolute inset-0 bg-metal-gradient opacity-80"></div>
+      <motion.header 
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className="relative overflow-hidden"
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-gray-900/50 via-gray-800/30 to-gray-900/50 backdrop-blur-sm"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(96,165,250,0.1),transparent_70%)]"></div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 py-6">
           <nav className="flex justify-between items-center">
-            <div className="flex items-center space-x-3">
-              <HexagonIcon className="w-10 h-10" color="teal">
-                <Box className="text-white text-lg" />
+            <motion.div 
+              className="flex items-center space-x-3"
+              whileHover={{ scale: 1.05 }}
+            >
+              <HexagonIcon className="w-12 h-12" color="chrome" glow>
+                <Cpu className="text-white text-xl" />
               </HexagonIcon>
-              <h1 className="text-2xl font-bold metal-text">N8n AI Builder</h1>
-            </div>
+              <h1 className="text-3xl font-bold chrome-text">N8n AI Studio</h1>
+            </motion.div>
             <div className="flex items-center space-x-4">
-              <Button className="polygon-clip bg-chrome-gradient text-metal-800 hover:shadow-lg transition-all duration-300 shimmer-effect">
+              <ChromeButton variant="secondary" className="shimmer-effect">
                 <LogIn className="w-4 h-4 mr-2" />
                 Login
-              </Button>
-              <Button className="polygon-clip bg-teal-metal text-white hover:shadow-lg transition-all duration-300 animate-pulse-glow">
-                <Rocket className="w-4 h-4 mr-2" />
+              </ChromeButton>
+              <ChromeButton variant="accent" className="animate-pulse-glow">
+                <Zap className="w-4 h-4 mr-2" />
                 Get Started
-              </Button>
+              </ChromeButton>
             </div>
           </nav>
         </div>
-      </header>
+      </motion.header>
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 py-8">
         {/* Hero Section */}
-        <section className="text-center mb-12">
-          <h2 className="text-5xl font-bold mb-6 metal-text">Build AI Workflows with Natural Language</h2>
-          <p className="text-xl text-metal-300 mb-8 max-w-3xl mx-auto">
+        <motion.section 
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.2 }}
+          className="text-center mb-16"
+        >
+          <motion.h2 
+            className="text-6xl font-bold mb-8 text-gradient-chrome"
+            initial={{ scale: 0.8 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+          >
+            Build AI Workflows with Natural Language
+          </motion.h2>
+          <motion.p 
+            className="text-xl text-gray-300 mb-12 max-w-4xl mx-auto leading-relaxed"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+          >
             Transform your ideas into powerful N8n workflows using AI-powered natural language processing. 
-            From prompt to production in minutes.
-          </p>
+            From prompt to production in minutes with chrome-enhanced automation tools.
+          </motion.p>
           
           {/* Prompt Input Area */}
-          <PolygonCard className="max-w-4xl mx-auto mb-8" shimmer>
-            <div className="flex items-start space-x-4">
-              <HexagonIcon className="w-12 h-12 flex-shrink-0" color="teal">
-                <Wand2 className="text-white" />
-              </HexagonIcon>
+          <PolygonCard className="max-w-5xl mx-auto mb-12 glass-panel" shimmer animate>
+            <div className="flex items-start space-x-6">
+              <motion.div
+                whileHover={{ rotate: 15, scale: 1.1 }}
+                transition={{ type: "spring", stiffness: 300 }}
+              >
+                <HexagonIcon className="w-16 h-16 flex-shrink-0" color="chrome" glow>
+                  <Sparkles className="text-white text-xl" />
+                </HexagonIcon>
+              </motion.div>
               <div className="flex-1">
                 <Textarea 
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
-                  className="w-full bg-metal-700 text-metal-100 border-2 border-metal-600 rounded-lg p-4 min-h-32 placeholder-metal-400 focus:border-teal-500 focus:outline-none transition-colors"
+                  className="w-full bg-gray-800/50 text-gray-100 border-2 border-gray-600 rounded-xl p-6 min-h-40 placeholder-gray-400 focus:border-blue-500 focus:outline-none transition-all duration-300 backdrop-blur-sm"
                   placeholder={`Describe your workflow in natural language... 
 
 Example: ${promptSuggestion}`}
                 />
-                <div className="flex justify-between items-center mt-4">
-                  <div className="flex items-center space-x-2 text-metal-400">
-                    <Lightbulb className="w-4 h-4" />
+                <div className="flex justify-between items-center mt-6">
+                  <motion.div 
+                    className="flex items-center space-x-3 text-gray-400"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.8 }}
+                  >
+                    <Lightbulb className="w-5 h-5 text-yellow-400" />
                     <span className="text-sm">AI will analyze and suggest optimal workflow structure</span>
-                  </div>
-                  <Button 
+                  </motion.div>
+                  <ChromeButton 
                     onClick={handleGenerateWorkflow}
                     disabled={generateWorkflowMutation.isPending || !prompt.trim()}
-                    className="polygon-clip bg-teal-metal text-white hover:bg-teal-600 transition-all duration-300 shimmer-effect"
+                    variant="accent"
+                    className="px-8 py-4 text-lg shimmer-effect"
                   >
-                    <Wand2 className="w-4 h-4 mr-2" />
+                    <Wand2 className="w-5 h-5 mr-3" />
                     {generateWorkflowMutation.isPending ? 'Generating...' : 'Generate Workflow'}
-                  </Button>
+                  </ChromeButton>
                 </div>
               </div>
             </div>
           </PolygonCard>
-        </section>
+        </motion.section>
 
         {/* Workflow Builder Interface */}
         {currentWorkflowId && (
@@ -222,102 +263,128 @@ Example: ${promptSuggestion}`}
         )}
 
         {/* Popular Templates Section */}
-        <section className="mb-12">
-          <h3 className="text-2xl font-semibold metal-text mb-8 text-center">Popular N8n AI Templates</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {popularTemplates.slice(0, 3).map((template) => (
-              <PolygonCard 
+        <motion.section 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 1 }}
+          className="mb-16"
+        >
+          <h3 className="text-3xl font-semibold chrome-text mb-12 text-center">Popular N8n AI Templates</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {popularTemplates.slice(0, 3).map((template, index) => (
+              <motion.div
                 key={template.id}
-                className="hover:scale-105 transition-transform cursor-pointer"
-                shimmer
-                onClick={() => handleTemplateSelect(template.id)}
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 1.2 + index * 0.2 }}
               >
-                <div className="flex items-center space-x-3 mb-4">
-                  <HexagonIcon className="w-10 h-10" color="purple">
-                    {template.icon === 'video' && <Video className="text-white" />}
-                    {template.icon === 'chart-line' && <TrendingUp className="text-white" />}
-                    {template.icon === 'comments' && <MessageSquare className="text-white" />}
-                  </HexagonIcon>
-                  <div>
-                    <h4 className="font-semibold text-white">{template.name}</h4>
-                    <p className="text-xs text-metal-300">{template.category}</p>
+                <PolygonCard 
+                  className="h-full cursor-pointer glass-panel hover:shadow-2xl"
+                  shimmer
+                  onClick={() => handleTemplateSelect(template.id)}
+                  animate
+                >
+                  <div className="flex items-center space-x-4 mb-6">
+                    <HexagonIcon className="w-12 h-12" color="chrome" glow>
+                      {template.icon === 'video' && <Video className="text-white" />}
+                      {template.icon === 'chart-line' && <TrendingUp className="text-white" />}
+                      {template.icon === 'comments' && <MessageSquare className="text-white" />}
+                    </HexagonIcon>
+                    <div>
+                      <h4 className="font-semibold text-white text-lg">{template.name}</h4>
+                      <p className="text-sm text-gray-400">{template.category}</p>
+                    </div>
                   </div>
-                </div>
-                <p className="text-sm text-metal-300 mb-4">{template.description}</p>
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-teal-400">{template.usage}</span>
-                  <Button 
-                    size="sm"
-                    className="polygon-clip bg-teal-metal text-white hover:bg-teal-600 transition-colors"
-                  >
-                    Use Template
-                  </Button>
-                </div>
-              </PolygonCard>
+                  <p className="text-gray-300 mb-6 leading-relaxed">{template.description}</p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-blue-400 font-medium">{template.usage}</span>
+                    <ChromeButton variant="accent" className="text-sm">
+                      Use Template
+                    </ChromeButton>
+                  </div>
+                </PolygonCard>
+              </motion.div>
             ))}
           </div>
-        </section>
+        </motion.section>
       </main>
 
       {/* Footer */}
-      <footer className="bg-metal-gradient py-12">
+      <motion.footer 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8, delay: 1.5 }}
+        className="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 py-16 mt-20"
+      >
         <div className="max-w-7xl mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
             <div>
-              <div className="flex items-center space-x-3 mb-4">
-                <HexagonIcon className="w-8 h-8" color="teal">
-                  <Box className="text-white" />
+              <div className="flex items-center space-x-3 mb-6">
+                <HexagonIcon className="w-10 h-10" color="chrome" glow>
+                  <Cpu className="text-white" />
                 </HexagonIcon>
-                <h4 className="text-lg font-semibold metal-text">N8n AI Builder</h4>
+                <h4 className="text-xl font-semibold chrome-text">N8n AI Studio</h4>
               </div>
-              <p className="text-sm text-metal-300">
-                Transform natural language into powerful automation workflows with AI assistance.
+              <p className="text-gray-300 leading-relaxed">
+                Transform natural language into powerful automation workflows with cutting-edge AI assistance and chrome-enhanced interfaces.
               </p>
             </div>
             
             <div>
-              <h5 className="font-semibold text-white mb-4">Features</h5>
-              <ul className="space-y-2 text-sm text-metal-300">
-                <li><a href="#" className="hover:text-teal-400 transition-colors">AI Workflow Generation</a></li>
-                <li><a href="#" className="hover:text-teal-400 transition-colors">Visual Builder</a></li>
-                <li><a href="#" className="hover:text-teal-400 transition-colors">Real-time Testing</a></li>
-                <li><a href="#" className="hover:text-teal-400 transition-colors">One-click Deployment</a></li>
+              <h5 className="font-semibold text-white mb-6">Features</h5>
+              <ul className="space-y-3 text-gray-300">
+                <li><a href="#" className="hover:text-blue-400 transition-colors flex items-center"><Sparkles className="w-4 h-4 mr-2" />AI Workflow Generation</a></li>
+                <li><a href="#" className="hover:text-blue-400 transition-colors flex items-center"><Box className="w-4 h-4 mr-2" />Visual Builder</a></li>
+                <li><a href="#" className="hover:text-blue-400 transition-colors flex items-center"><Zap className="w-4 h-4 mr-2" />Real-time Testing</a></li>
+                <li><a href="#" className="hover:text-blue-400 transition-colors flex items-center"><Rocket className="w-4 h-4 mr-2" />One-click Deployment</a></li>
               </ul>
             </div>
             
             <div>
-              <h5 className="font-semibold text-white mb-4">Resources</h5>
-              <ul className="space-y-2 text-sm text-metal-300">
-                <li><a href="https://docs.n8n.io/" className="hover:text-teal-400 transition-colors">Documentation</a></li>
-                <li><a href="https://n8n.io/workflows/" className="hover:text-teal-400 transition-colors">Templates</a></li>
-                <li><a href="https://community.n8n.io/" className="hover:text-teal-400 transition-colors">Community</a></li>
-                <li><a href="https://blog.n8n.io/" className="hover:text-teal-400 transition-colors">Blog</a></li>
+              <h5 className="font-semibold text-white mb-6">Resources</h5>
+              <ul className="space-y-3 text-gray-300">
+                <li><a href="https://docs.n8n.io/" className="hover:text-blue-400 transition-colors">Documentation</a></li>
+                <li><a href="https://n8n.io/workflows/" className="hover:text-blue-400 transition-colors">Templates</a></li>
+                <li><a href="https://community.n8n.io/" className="hover:text-blue-400 transition-colors">Community</a></li>
+                <li><a href="https://blog.n8n.io/" className="hover:text-blue-400 transition-colors">Blog</a></li>
               </ul>
             </div>
             
             <div>
-              <h5 className="font-semibold text-white mb-4">Connect</h5>
+              <h5 className="font-semibold text-white mb-6">Connect</h5>
               <div className="flex space-x-4">
-                <a href="#" className="w-8 h-8 bg-metal-600 rounded-full flex items-center justify-center hover:bg-teal-600 transition-colors">
-                  <Twitter className="w-4 h-4 text-white" />
-                </a>
-                <a href="#" className="w-8 h-8 bg-metal-600 rounded-full flex items-center justify-center hover:bg-teal-600 transition-colors">
-                  <Github className="w-4 h-4 text-white" />
-                </a>
-                <a href="#" className="w-8 h-8 bg-metal-600 rounded-full flex items-center justify-center hover:bg-teal-600 transition-colors">
-                  <MessageCircle className="w-4 h-4 text-white" />
-                </a>
+                <motion.a 
+                  href="#" 
+                  whileHover={{ scale: 1.1, y: -2 }}
+                  className="w-10 h-10 chrome-bezel rounded-full flex items-center justify-center hover:shadow-lg transition-all"
+                >
+                  <Twitter className="w-5 h-5 text-white" />
+                </motion.a>
+                <motion.a 
+                  href="#" 
+                  whileHover={{ scale: 1.1, y: -2 }}
+                  className="w-10 h-10 chrome-bezel rounded-full flex items-center justify-center hover:shadow-lg transition-all"
+                >
+                  <Github className="w-5 h-5 text-white" />
+                </motion.a>
+                <motion.a 
+                  href="#" 
+                  whileHover={{ scale: 1.1, y: -2 }}
+                  className="w-10 h-10 chrome-bezel rounded-full flex items-center justify-center hover:shadow-lg transition-all"
+                >
+                  <MessageCircle className="w-5 h-5 text-white" />
+                </motion.a>
               </div>
             </div>
           </div>
           
-          <div className="border-t border-metal-600 mt-8 pt-8 text-center">
-            <p className="text-sm text-metal-400">
-              © 2025 N8n AI Builder. Built with cutting-edge AI technology and metallic design principles.
+          <div className="border-t border-gray-700 mt-12 pt-8 text-center">
+            <p className="text-gray-400">
+              © 2025 N8n AI Studio. Built with cutting-edge AI technology and chrome design principles.
             </p>
           </div>
         </div>
-      </footer>
+      </motion.footer>
     </div>
   );
 }

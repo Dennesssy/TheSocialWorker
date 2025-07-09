@@ -55,11 +55,11 @@ export function ConfigurationPanel({ selectedNode, workflowId }: ConfigurationPa
 
   if (!selectedNode) {
     return (
-      <PolygonCard>
-        <div className="text-center py-12">
-          <Settings className="w-16 h-16 mx-auto mb-4 text-metal-400 opacity-50" />
-          <h3 className="text-xl font-semibold metal-text mb-2">Node Configuration</h3>
-          <p className="text-metal-400">Select a node from the workflow canvas to configure its parameters.</p>
+      <PolygonCard className="glass-panel">
+        <div className="text-center py-16">
+          <Settings className="w-20 h-20 mx-auto mb-6 text-gray-400 opacity-50" />
+          <h3 className="text-2xl font-semibold chrome-text mb-4">Node Configuration</h3>
+          <p className="text-gray-400 text-lg">Select a node from the workflow canvas to configure its parameters.</p>
         </div>
       </PolygonCard>
     );
@@ -83,20 +83,20 @@ export function ConfigurationPanel({ selectedNode, workflowId }: ConfigurationPa
         return (
           <>
             <div className="space-y-2">
-              <Label className="text-metal-300">API Key</Label>
+              <Label className="text-gray-300">API Key</Label>
               <div className="relative">
                 <Input
                   type={showApiKey ? 'text' : 'password'}
                   value={configuration.apiKey || ''}
                   onChange={(e) => handleInputChange('apiKey', e.target.value)}
                   placeholder="sk-..."
-                  className="bg-metal-700 text-metal-100 border-metal-600 focus:border-teal-500"
+                  className="bg-gray-800/50 text-gray-100 border-gray-600 focus:border-blue-500 rounded-lg backdrop-blur-sm"
                 />
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-metal-400 hover:text-teal-400"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-blue-400"
                   onClick={() => setShowApiKey(!showApiKey)}
                 >
                   {showApiKey ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -105,12 +105,12 @@ export function ConfigurationPanel({ selectedNode, workflowId }: ConfigurationPa
             </div>
             
             <div className="space-y-2">
-              <Label className="text-metal-300">Model</Label>
+              <Label className="text-gray-300">Model</Label>
               <Select 
                 value={configuration.model || 'gpt-4o'} 
                 onValueChange={(value) => handleInputChange('model', value)}
               >
-                <SelectTrigger className="bg-metal-700 text-metal-100 border-metal-600 focus:border-teal-500">
+                <SelectTrigger className="bg-gray-800/50 text-gray-100 border-gray-600 focus:border-blue-500 rounded-lg backdrop-blur-sm">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -122,12 +122,12 @@ export function ConfigurationPanel({ selectedNode, workflowId }: ConfigurationPa
             </div>
             
             <div className="space-y-2">
-              <Label className="text-metal-300">Prompt Template</Label>
+              <Label className="text-gray-300">Prompt Template</Label>
               <Textarea
                 value={configuration.prompt || ''}
                 onChange={(e) => handleInputChange('prompt', e.target.value)}
                 placeholder="Analyze the sentiment of this GitHub issue..."
-                className="bg-metal-700 text-metal-100 border-metal-600 focus:border-teal-500 h-24"
+                className="bg-gray-800/50 text-gray-100 border-gray-600 focus:border-blue-500 h-24 rounded-lg backdrop-blur-sm"
               />
             </div>
           </>
@@ -137,22 +137,22 @@ export function ConfigurationPanel({ selectedNode, workflowId }: ConfigurationPa
         return (
           <>
             <div className="space-y-2">
-              <Label className="text-metal-300">Repository</Label>
+              <Label className="text-gray-300">Repository</Label>
               <Input
                 value={configuration.repository || ''}
                 onChange={(e) => handleInputChange('repository', e.target.value)}
                 placeholder="owner/repository"
-                className="bg-metal-700 text-metal-100 border-metal-600 focus:border-teal-500"
+                className="bg-gray-800/50 text-gray-100 border-gray-600 focus:border-blue-500 rounded-lg backdrop-blur-sm"
               />
             </div>
             
             <div className="space-y-2">
-              <Label className="text-metal-300">Event Type</Label>
+              <Label className="text-gray-300">Event Type</Label>
               <Select 
                 value={configuration.eventType || 'issues'} 
                 onValueChange={(value) => handleInputChange('eventType', value)}
               >
-                <SelectTrigger className="bg-metal-700 text-metal-100 border-metal-600 focus:border-teal-500">
+                <SelectTrigger className="bg-gray-800/50 text-gray-100 border-gray-600 focus:border-blue-500 rounded-lg backdrop-blur-sm">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -170,32 +170,32 @@ export function ConfigurationPanel({ selectedNode, workflowId }: ConfigurationPa
         return (
           <>
             <div className="space-y-2">
-              <Label className="text-metal-300">Webhook URL</Label>
+              <Label className="text-gray-300">Webhook URL</Label>
               <Input
                 value={configuration.webhookUrl || ''}
                 onChange={(e) => handleInputChange('webhookUrl', e.target.value)}
                 placeholder="https://hooks.slack.com/services/..."
-                className="bg-metal-700 text-metal-100 border-metal-600 focus:border-teal-500"
+                className="bg-gray-800/50 text-gray-100 border-gray-600 focus:border-blue-500 rounded-lg backdrop-blur-sm"
               />
             </div>
             
             <div className="space-y-2">
-              <Label className="text-metal-300">Channel</Label>
+              <Label className="text-gray-300">Channel</Label>
               <Input
                 value={configuration.channel || ''}
                 onChange={(e) => handleInputChange('channel', e.target.value)}
                 placeholder="#general"
-                className="bg-metal-700 text-metal-100 border-metal-600 focus:border-teal-500"
+                className="bg-gray-800/50 text-gray-100 border-gray-600 focus:border-blue-500 rounded-lg backdrop-blur-sm"
               />
             </div>
             
             <div className="space-y-2">
-              <Label className="text-metal-300">Message Template</Label>
+              <Label className="text-gray-300">Message Template</Label>
               <Textarea
                 value={configuration.messageTemplate || ''}
                 onChange={(e) => handleInputChange('messageTemplate', e.target.value)}
                 placeholder="New issue: {{title}} - Sentiment: {{sentiment}}"
-                className="bg-metal-700 text-metal-100 border-metal-600 focus:border-teal-500 h-20"
+                className="bg-gray-800/50 text-gray-100 border-gray-600 focus:border-blue-500 h-20 rounded-lg backdrop-blur-sm"
               />
             </div>
           </>
@@ -204,43 +204,43 @@ export function ConfigurationPanel({ selectedNode, workflowId }: ConfigurationPa
       default:
         return (
           <div className="text-center py-8">
-            <p className="text-metal-400">No specific configuration available for this node type.</p>
+            <p className="text-gray-400">No specific configuration available for this node type.</p>
           </div>
         );
     }
   };
 
   return (
-    <PolygonCard>
-      <h3 className="text-xl font-semibold metal-text mb-6 flex items-center">
-        <Settings className="mr-3" />
+    <PolygonCard className="glass-panel">
+      <h3 className="text-2xl font-semibold chrome-text mb-8 flex items-center">
+        <Settings className="mr-4" />
         Node Configuration
       </h3>
       
-      <div className="bg-metal-800 rounded-lg p-4 mb-4">
-        <div className="flex items-center space-x-3 mb-4">
-          <HexagonIcon className="w-10 h-10" color="emerald">
-            <span className="text-white text-lg">{getNodeIcon(selectedNode.nodeType)}</span>
+      <div className="bg-gray-800/50 rounded-xl p-6 mb-6 backdrop-blur-sm border border-gray-600">
+        <div className="flex items-center space-x-4 mb-6">
+          <HexagonIcon className="w-12 h-12" color="chrome" glow>
+            <span className="text-white text-2xl">{getNodeIcon(selectedNode.nodeType)}</span>
           </HexagonIcon>
           <div>
-            <h4 className="font-semibold text-white">{selectedNode.name}</h4>
-            <p className="text-sm text-metal-300">Configure parameters and credentials</p>
+            <h4 className="font-semibold text-white text-xl">{selectedNode.name}</h4>
+            <p className="text-gray-300">Configure parameters and credentials</p>
           </div>
         </div>
         
-        <div className="space-y-4">
+        <div className="space-y-6">
           {renderNodeSpecificFields()}
           
           <Button 
             onClick={handleSaveConfiguration}
             disabled={updateNodeMutation.isPending}
-            className="w-full polygon-clip bg-teal-metal text-white hover:bg-teal-600 transition-colors shimmer-effect"
+            className="w-full chrome-button polygon-clip bg-gradient-to-r from-blue-500 to-cyan-500 text-white hover:shadow-xl transition-all shimmer-effect text-lg py-3"
           >
             {updateNodeMutation.isPending ? (
               'Saving...'
             ) : (
               <>
-                <Check className="w-4 h-4 mr-2" />
+                <Check className="w-5 h-5 mr-3" />
                 Save Configuration
               </>
             )}

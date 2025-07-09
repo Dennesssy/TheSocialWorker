@@ -70,40 +70,41 @@ export function ChatAssistant({ workflowId }: ChatAssistantProps) {
   };
 
   return (
-    <PolygonCard className="h-full flex flex-col">
-      <div className="flex items-center space-x-3 mb-6">
-        <HexagonIcon className="w-8 h-8" color="teal">
-          <Bot className="text-white text-sm" />
+    <PolygonCard className="h-full flex flex-col glass-panel">
+      <div className="flex items-center space-x-4 mb-6">
+        <HexagonIcon className="w-10 h-10" color="chrome" glow>
+          <Bot className="text-white text-lg" />
         </HexagonIcon>
-        <h3 className="text-xl font-semibold metal-text">AI Assistant</h3>
-        <div className={`w-3 h-3 rounded-full ${isConnected ? 'bg-green-400 animate-pulse' : 'bg-red-400'}`} />
+        <h3 className="text-2xl font-semibold chrome-text">AI Assistant</h3>
+        <div className={`w-4 h-4 rounded-full ${isConnected ? 'bg-green-400 animate-pulse shadow-lg' : 'bg-red-400'}`} />
       </div>
       
-      <ScrollArea className="flex-1 bg-metal-800 rounded-lg p-4 mb-4 h-80">
+      <ScrollArea className="flex-1 bg-gray-800/50 rounded-xl p-4 mb-6 h-80 backdrop-blur-sm border border-gray-600">
         <div className="space-y-4">
           {messages.length === 0 ? (
-            <div className="text-center text-metal-400 py-8">
-              <Bot className="w-12 h-12 mx-auto mb-4 opacity-50" />
-              <p>Start a conversation about your workflow configuration.</p>
+            <div className="text-center text-gray-400 py-12">
+              <Bot className="w-16 h-16 mx-auto mb-6 opacity-50" />
+              <p className="text-lg">Start a conversation about your workflow configuration.</p>
+              <p className="text-sm text-gray-500 mt-2">I can help with node setup, API configurations, and troubleshooting.</p>
             </div>
           ) : (
             messages.map((message) => (
               <div key={message.id} className={`flex items-start space-x-3 ${message.role === 'user' ? 'justify-end' : ''}`}>
                 {message.role === 'assistant' && (
-                  <HexagonIcon className="w-6 h-6 flex-shrink-0" color="teal">
-                    <Bot className="text-white text-xs" />
+                  <HexagonIcon className="w-8 h-8 flex-shrink-0" color="blue">
+                    <Bot className="text-white text-sm" />
                   </HexagonIcon>
                 )}
-                <div className={`polygon-clip p-3 max-w-xs ${
+                <div className={`polygon-clip p-4 max-w-xs shadow-lg ${
                   message.role === 'user' 
-                    ? 'bg-teal-metal text-white' 
-                    : 'bg-metal-700 text-metal-100'
+                    ? 'bg-gradient-to-r from-blue-500 to-cyan-500 text-white' 
+                    : 'bg-gray-700/80 text-gray-100 backdrop-blur-sm'
                 }`}>
-                  <p className="text-sm">{message.content}</p>
+                  <p className="text-sm leading-relaxed">{message.content}</p>
                 </div>
                 {message.role === 'user' && (
-                  <HexagonIcon className="w-6 h-6 flex-shrink-0" color="purple">
-                    <User className="text-white text-xs" />
+                  <HexagonIcon className="w-8 h-8 flex-shrink-0" color="purple">
+                    <User className="text-white text-sm" />
                   </HexagonIcon>
                 )}
               </div>
@@ -113,20 +114,20 @@ export function ChatAssistant({ workflowId }: ChatAssistantProps) {
         </div>
       </ScrollArea>
       
-      <div className="flex space-x-2">
+      <div className="flex space-x-3">
         <Input
           value={inputMessage}
           onChange={(e) => setInputMessage(e.target.value)}
           onKeyPress={handleKeyPress}
           placeholder="Ask about configuration..."
-          className="flex-1 bg-metal-700 text-metal-100 border-metal-600 placeholder-metal-400 focus:border-teal-500"
+          className="flex-1 bg-gray-800/50 text-gray-100 border-2 border-gray-600 placeholder-gray-400 focus:border-blue-500 rounded-xl backdrop-blur-sm"
         />
         <Button 
           onClick={handleSendMessage}
           disabled={!inputMessage.trim() || !isConnected}
-          className="bg-teal-metal text-white hover:bg-teal-600"
+          className="chrome-button px-6 bg-gradient-to-r from-blue-500 to-cyan-500 text-white hover:shadow-lg"
         >
-          <Send className="w-4 h-4" />
+          <Send className="w-5 h-5" />
         </Button>
       </div>
     </PolygonCard>

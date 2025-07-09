@@ -3,43 +3,52 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(240, 10%, 3.9%);
-  --foreground: hsl(0, 0%, 98%);
-  --muted: hsl(240, 3.7%, 15.9%);
-  --muted-foreground: hsl(240, 5%, 64.9%);
-  --popover: hsl(240, 10%, 3.9%);
-  --popover-foreground: hsl(0, 0%, 98%);
-  --card: hsl(240, 10%, 3.9%);
-  --card-foreground: hsl(0, 0%, 98%);
-  --border: hsl(240, 3.7%, 15.9%);
-  --input: hsl(240, 3.7%, 15.9%);
-  --primary: hsl(180, 100%, 50%);
-  --primary-foreground: hsl(240, 10%, 3.9%);
-  --secondary: hsl(240, 3.7%, 15.9%);
-  --secondary-foreground: hsl(0, 0%, 98%);
-  --accent: hsl(240, 3.7%, 15.9%);
-  --accent-foreground: hsl(0, 0%, 98%);
+  --background: hsl(220, 13%, 8%);
+  --foreground: hsl(0, 0%, 95%);
+  --muted: hsl(220, 13%, 15%);
+  --muted-foreground: hsl(220, 9%, 55%);
+  --popover: hsl(220, 13%, 12%);
+  --popover-foreground: hsl(0, 0%, 95%);
+  --card: hsl(220, 13%, 10%);
+  --card-foreground: hsl(0, 0%, 95%);
+  --border: hsl(220, 13%, 20%);
+  --input: hsl(220, 13%, 18%);
+  --primary: hsl(210, 40%, 60%);
+  --primary-foreground: hsl(220, 13%, 8%);
+  --secondary: hsl(220, 13%, 18%);
+  --secondary-foreground: hsl(0, 0%, 95%);
+  --accent: hsl(220, 13%, 25%);
+  --accent-foreground: hsl(0, 0%, 95%);
   --destructive: hsl(0, 62.8%, 30.6%);
   --destructive-foreground: hsl(0, 0%, 98%);
-  --ring: hsl(240, 4.9%, 83.9%);
-  --radius: 0.5rem;
+  --ring: hsl(210, 40%, 60%);
+  --radius: 0.75rem;
   
-  /* Custom metallic colors */
-  --metal-900: hsl(222, 84%, 5%);
-  --metal-800: hsl(215, 28%, 17%);
-  --metal-700: hsl(217, 33%, 22%);
-  --metal-600: hsl(215, 20%, 31%);
-  --metal-500: hsl(220, 13%, 46%);
-  --metal-400: hsl(218, 11%, 58%);
-  --metal-300: hsl(216, 12%, 72%);
-  --metal-200: hsl(220, 13%, 85%);
-  --metal-100: hsl(220, 14%, 92%);
+  /* Dark gray palette */
+  --gray-950: hsl(220, 13%, 5%);
+  --gray-900: hsl(220, 13%, 8%);
+  --gray-850: hsl(220, 13%, 12%);
+  --gray-800: hsl(220, 13%, 15%);
+  --gray-750: hsl(220, 13%, 18%);
+  --gray-700: hsl(220, 13%, 22%);
+  --gray-600: hsl(220, 13%, 28%);
+  --gray-500: hsl(220, 9%, 46%);
+  --gray-400: hsl(220, 9%, 55%);
+  --gray-300: hsl(220, 14%, 71%);
+  --gray-200: hsl(220, 14%, 83%);
+  --gray-100: hsl(220, 14%, 91%);
+  --gray-50: hsl(220, 14%, 96%);
   
-  /* Teal chrome colors */
-  --teal-chrome-700: hsl(172, 82%, 24%);
-  --teal-chrome-600: hsl(172, 85%, 32%);
-  --teal-chrome-500: hsl(172, 83%, 39%);
-  --teal-chrome-400: hsl(172, 76%, 64%);
+  /* Chrome gradients */
+  --chrome-light: linear-gradient(135deg, hsl(0, 0%, 85%) 0%, hsl(0, 0%, 92%) 25%, hsl(0, 0%, 88%) 50%, hsl(0, 0%, 95%) 75%, hsl(0, 0%, 90%) 100%);
+  --chrome-medium: linear-gradient(135deg, hsl(220, 13%, 70%) 0%, hsl(220, 13%, 80%) 25%, hsl(220, 13%, 75%) 50%, hsl(220, 13%, 85%) 75%, hsl(220, 13%, 78%) 100%);
+  --chrome-dark: linear-gradient(135deg, hsl(220, 13%, 45%) 0%, hsl(220, 13%, 55%) 25%, hsl(220, 13%, 50%) 50%, hsl(220, 13%, 60%) 75%, hsl(220, 13%, 52%) 100%);
+  
+  /* Accent colors */
+  --accent-blue: hsl(210, 40%, 60%);
+  --accent-cyan: hsl(180, 40%, 60%);
+  --accent-purple: hsl(270, 40%, 65%);
+  --accent-green: hsl(120, 40%, 60%);
 }
 
 .dark {
@@ -72,45 +81,77 @@
 
   body {
     @apply font-sans antialiased bg-background text-foreground;
-    background: hsl(var(--metal-900));
-    color: hsl(var(--metal-100));
+    background: linear-gradient(135deg, hsl(var(--gray-950)) 0%, hsl(var(--gray-900)) 100%);
+    color: hsl(var(--gray-100));
     font-family: 'Inter', sans-serif;
+    min-height: 100vh;
   }
 }
 
 @layer components {
   .polygon-clip {
-    clip-path: polygon(15px 0%, 100% 0%, calc(100% - 15px) 100%, 0% 100%);
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
   }
   
   .polygon-card {
-    clip-path: polygon(20px 0%, 100% 0%, calc(100% - 20px) 100%, 0% 100%);
+    clip-path: polygon(16px 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
     position: relative;
-    background: linear-gradient(135deg, hsl(var(--teal-chrome-700)) 0%, hsl(var(--teal-chrome-600)) 100%);
-    padding: 2px;
+    background: var(--chrome-medium);
+    padding: 3px;
+    box-shadow: 
+      inset 0 1px 0 rgba(255,255,255,0.3),
+      inset 0 -1px 0 rgba(0,0,0,0.3),
+      0 8px 32px rgba(0,0,0,0.3);
   }
   
   .polygon-card::before {
     content: '';
     position: absolute;
-    top: 2px;
-    left: 2px;
-    right: 2px;
-    bottom: 2px;
-    background: linear-gradient(135deg, hsl(var(--metal-800)) 0%, hsl(var(--metal-700)) 100%);
-    clip-path: polygon(18px 0%, 100% 0%, calc(100% - 18px) 100%, 0% 100%);
+    top: 3px;
+    left: 3px;
+    right: 3px;
+    bottom: 3px;
+    background: linear-gradient(135deg, hsl(var(--gray-850)) 0%, hsl(var(--gray-800)) 100%);
+    clip-path: polygon(13px 0%, 100% 0%, calc(100% - 13px) 100%, 0% 100%);
     z-index: -1;
+  }
+  
+  .chrome-bezel {
+    border: 2px solid transparent;
+    background: 
+      linear-gradient(hsl(var(--gray-850)), hsl(var(--gray-850))) padding-box,
+      var(--chrome-medium) border-box;
+    border-radius: 8px;
+    position: relative;
+  }
+  
+  .chrome-bezel::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    background: var(--chrome-light);
+    border-radius: inherit;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
   }
   
   .hexagon {
     clip-path: polygon(30% 0%, 70% 0%, 100% 50%, 70% 100%, 30% 100%, 0% 50%);
+    background: var(--chrome-dark);
+    box-shadow: 
+      inset 0 2px 4px rgba(255,255,255,0.3),
+      inset 0 -2px 4px rgba(0,0,0,0.3);
   }
   
-  .metal-text {
-    background: linear-gradient(135deg, hsl(var(--metal-300)) 0%, hsl(var(--metal-100)) 50%, hsl(var(--metal-200)) 100%);
+  .chrome-text {
+    background: var(--chrome-light);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));
   }
   
   .shimmer-effect {
@@ -125,25 +166,46 @@
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.4) 50%, transparent 100%);
-    animation: shimmer 2s infinite;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.2) 50%, transparent 100%);
+    animation: shimmer 3s infinite;
   }
   
   .flowing-line {
-    stroke-dasharray: 10 5;
-    animation: flow 3s linear infinite;
+    stroke-dasharray: 8 4;
+    animation: flow 4s linear infinite;
+    filter: drop-shadow(0 0 4px rgba(96, 165, 250, 0.4));
   }
   
-  .bg-metal-gradient {
-    background: linear-gradient(135deg, hsl(var(--metal-500)) 0%, hsl(var(--metal-600)) 50%, hsl(var(--metal-700)) 100%);
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
   }
   
-  .bg-chrome-gradient {
-    background: linear-gradient(135deg, hsl(var(--metal-100)) 0%, hsl(var(--metal-200)) 50%, hsl(var(--metal-300)) 100%);
+  .chrome-button {
+    background: var(--chrome-medium);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 
+      inset 0 1px 0 rgba(255,255,255,0.3),
+      inset 0 -1px 0 rgba(0,0,0,0.3),
+      0 4px 8px rgba(0,0,0,0.2);
+    transition: all 0.2s ease;
   }
   
-  .bg-teal-metal {
-    background: linear-gradient(135deg, hsl(var(--teal-chrome-500)) 0%, hsl(var(--teal-chrome-600)) 50%, hsl(var(--teal-chrome-700)) 100%);
+  .chrome-button:hover {
+    background: var(--chrome-light);
+    box-shadow: 
+      inset 0 1px 0 rgba(255,255,255,0.4),
+      inset 0 -1px 0 rgba(0,0,0,0.2),
+      0 6px 12px rgba(0,0,0,0.3);
+  }
+  
+  .chrome-button:active {
+    background: var(--chrome-dark);
+    box-shadow: 
+      inset 0 2px 4px rgba(0,0,0,0.3),
+      0 2px 4px rgba(0,0,0,0.2);
   }
 }
 
@@ -154,24 +216,62 @@
   }
   
   @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 20px rgba(20, 184, 166, 0.3); }
-    50% { box-shadow: 0 0 30px rgba(20, 184, 166, 0.6); }
+    0%, 100% { 
+      box-shadow: 0 0 20px rgba(96, 165, 250, 0.3);
+      filter: brightness(1);
+    }
+    50% { 
+      box-shadow: 0 0 40px rgba(96, 165, 250, 0.5);
+      filter: brightness(1.1);
+    }
   }
   
   @keyframes flow {
-    0%, 100% { stroke-dashoffset: 0; }
-    50% { stroke-dashoffset: 20; }
+    0% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 24; }
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  @keyframes chrome-reflection {
+    0%, 100% { background-position: -200% center; }
+    50% { background-position: 200% center; }
   }
   
   .animate-shimmer {
-    animation: shimmer 2s infinite linear;
+    animation: shimmer 3s infinite linear;
   }
   
   .animate-pulse-glow {
-    animation: pulse-glow 2s ease-in-out infinite;
+    animation: pulse-glow 3s ease-in-out infinite;
   }
   
   .animate-flow {
-    animation: flow 3s ease-in-out infinite;
+    animation: flow 4s linear infinite;
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-chrome-reflection {
+    animation: chrome-reflection 4s ease-in-out infinite;
+  }
+  
+  .text-gradient-blue {
+    background: linear-gradient(135deg, hsl(var(--accent-blue)) 0%, hsl(var(--accent-cyan)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .text-gradient-chrome {
+    background: var(--chrome-light);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 }

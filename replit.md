@@ -81,8 +81,9 @@ This is a full-stack web application that enables users to create, configure, te
 
 ### UI Components
 - **Radix UI**: Accessible, unstyled React components
-- **Tailwind CSS**: Utility-first CSS framework
-- **Custom Components**: Polygon cards, hexagon icons, flowing connections
+- **Tailwind CSS**: Utility-first CSS framework with dark gray theme
+- **Framer Motion**: React animation library for enhanced interactions
+- **Custom Components**: Chrome-styled polygon cards, hexagon icons with glow effects, flowing connections with gradients
 
 ## Deployment Strategy
 
@@ -106,6 +107,7 @@ This is a full-stack web application that enables users to create, configure, te
 
 ```
 Changelog:
+- July 09, 2025. Theme redesign with dark grays and chrome-like bezels, enhanced React animations
 - July 02, 2025. Initial setup
 ```
 
