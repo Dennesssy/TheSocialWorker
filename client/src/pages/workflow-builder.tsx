@@ -35,6 +35,7 @@ export default function WorkflowBuilder() {
   const { id } = useParams<{ id?: string }>();
   const [prompt, setPrompt] = useState('');
   const [selectedNode, setSelectedNode] = useState<WorkflowNode | null>(null);
+  const [typewriterText, setTypewriterText] = useState('');
   const [currentWorkflowId, setCurrentWorkflowId] = useState<number | null>(
     id ? parseInt(id) : null
   );
@@ -46,6 +47,28 @@ export default function WorkflowBuilder() {
     const suggestions = generatePromptSuggestions();
     return suggestions[Math.floor(Math.random() * suggestions.length)];
   });
+
+  // Typewriter animation effect
+  useEffect(() => {
+    const targetText = "What would you like to automate daily";
+    let currentIndex = 0;
+    
+    const typewriterInterval = setInterval(() => {
+      if (currentIndex <= targetText.length) {
+        setTypewriterText(targetText.slice(0, currentIndex));
+        currentIndex++;
+      } else {
+        clearInterval(typewriterInterval);
+        // Reset and restart after a pause
+        setTimeout(() => {
+          currentIndex = 0;
+          setTypewriterText('');
+        }, 3000);
+      }
+    }, 100);
+
+    return () => clearInterval(typewriterInterval);
+  }, []);
 
   const { data: workflow } = useQuery({
     queryKey: [`/api/workflows/${currentWorkflowId}`],
@@ -189,14 +212,35 @@ export default function WorkflowBuilder() {
                 </HexagonIcon>
               </motion.div>
               <div className="flex-1">
-                <Textarea 
-                  value={prompt}
-                  onChange={(e) => setPrompt(e.target.value)}
-                  className="w-full bg-gray-800/50 text-gray-100 border-2 border-gray-600 rounded-xl p-6 min-h-40 placeholder-gray-400 focus:border-blue-500 focus:outline-none transition-all duration-300 backdrop-blur-sm"
-                  placeholder={`Describe your workflow in natural language... 
+                <div className="relative">
+                  <Textarea 
+                    value={prompt}
+                    onChange={(e) => setPrompt(e.target.value)}
+                    className="w-full bg-black text-gray-100 border-2 border-gray-600 rounded-xl p-6 min-h-40 placeholder-gray-400 focus:border-blue-500 focus:outline-none transition-all duration-300"
+                    placeholder={`Describe your workflow in natural language... 
 
 Example: ${promptSuggestion}`}
-                />
+                  />
+                  {!prompt && (
+                    <div className="absolute top-6 left-6 pointer-events-none">
+                      <motion.span 
+                        className="text-blue-400 text-lg font-medium"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.5 }}
+                      >
+                        {typewriterText}
+                        <motion.span
+                          animate={{ opacity: [1, 0] }}
+                          transition={{ duration: 0.8, repeat: Infinity }}
+                          className="ml-1"
+                        >
+                          |
+                        </motion.span>
+                      </motion.span>
+                    </div>
+                  )}
+                </div>
                 <div className="flex justify-between items-center mt-6">
                   <motion.div 
                     className="flex items-center space-x-3 text-gray-400"
