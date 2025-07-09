@@ -99,9 +99,9 @@
     background: var(--chrome-medium);
     padding: 3px;
     box-shadow: 
-      inset 0 1px 0 rgba(255,255,255,0.3),
-      inset 0 -1px 0 rgba(0,0,0,0.3),
-      0 8px 32px rgba(0,0,0,0.3);
+      inset 0 1px 0 rgba(255,255,255,0.1),
+      inset 0 -1px 0 rgba(0,0,0,0.2),
+      0 4px 16px rgba(0,0,0,0.2);
   }
   
   .polygon-card::before {
@@ -142,8 +142,8 @@
     clip-path: polygon(30% 0%, 70% 0%, 100% 50%, 70% 100%, 30% 100%, 0% 50%);
     background: var(--chrome-dark);
     box-shadow: 
-      inset 0 2px 4px rgba(255,255,255,0.3),
-      inset 0 -2px 4px rgba(0,0,0,0.3);
+      inset 0 1px 2px rgba(255,255,255,0.1),
+      inset 0 -1px 2px rgba(0,0,0,0.2);
   }
   
   .chrome-text {
@@ -166,7 +166,7 @@
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.2) 50%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.05) 50%, transparent 100%);
     animation: shimmer 3s infinite;
   }
   
@@ -187,9 +187,9 @@
     background: var(--chrome-medium);
     border: 1px solid rgba(255,255,255,0.2);
     box-shadow: 
-      inset 0 1px 0 rgba(255,255,255,0.3),
-      inset 0 -1px 0 rgba(0,0,0,0.3),
-      0 4px 8px rgba(0,0,0,0.2);
+      inset 0 1px 0 rgba(255,255,255,0.1),
+      inset 0 -1px 0 rgba(0,0,0,0.2),
+      0 2px 4px rgba(0,0,0,0.1);
     transition: all 0.2s ease;
   }
   

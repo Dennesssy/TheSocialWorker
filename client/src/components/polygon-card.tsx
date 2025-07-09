@@ -15,7 +15,7 @@ export function PolygonCard({ children, className, shimmer = false, onClick, ani
       className={cn(
         "polygon-card relative transition-all duration-300 hover:shadow-2xl",
         shimmer && "shimmer-effect",
-        onClick && "cursor-pointer hover:scale-[1.02]",
+        onClick && "cursor-pointer hover:scale-[1.01]",
         className
       )}
       onClick={onClick}
@@ -32,7 +32,7 @@ export function PolygonCard({ children, className, shimmer = false, onClick, ani
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        whileHover={{ scale: 1.02 }}
+        whileHover={{ scale: 1.01 }}
         className="w-full"
       >
         {cardContent}

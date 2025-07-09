@@ -30,8 +30,9 @@ This is a full-stack web application that enables users to create, configure, te
 
 ### Chat Assistant
 - Real-time WebSocket communication for AI-powered assistance
-- Contextual help based on current workflow state and chat history
-- Integration with OpenAI for intelligent responses about workflow automation
+- Expert N8n developer persona specialized in content creator workflows
+- OpenRouter Cypher-Alpha model for cost-effective, high-quality responses
+- Contextual help focused on social media automation challenges
 
 ### Workflow Builder
 - Visual canvas for drag-and-drop workflow creation
@@ -68,15 +69,19 @@ This is a full-stack web application that enables users to create, configure, te
 ## External Dependencies
 
 ### AI Services
-- **OpenAI API**: For workflow generation and chat assistance
-- **Model**: Uses GPT-4o for advanced reasoning capabilities
+- **OpenRouter API**: For workflow generation and chat assistance using Cypher-Alpha model
+- **Model**: Uses Meta-Llama/Llama-3.1-405B-Instruct optimized for content creator workflows
+- **Expert Persona**: AI acts as expert N8n developer specializing in social media automation for content creators
+- **Focused Templates**: Curated N8n workflow templates for Instagram, TikTok, YouTube, LinkedIn, Twitter/X automation
 
 ### Database
 - **Neon PostgreSQL**: Serverless PostgreSQL for production workloads
 - **Drizzle ORM**: Type-safe database operations with schema management
 
 ### Workflow Engine
-- **n8n Integration**: External workflow automation service
+- **N8n Export**: Direct JSON export for import into any N8n instance
+- **Daytona Integration**: Optional advanced development environment with N8n pre-installed
+- **Hybrid Approach**: Web-based generation + advanced development environment option
 - **Mock Service**: Development-time simulation of n8n API
 
 ### UI Components
@@ -107,6 +112,11 @@ This is a full-stack web application that enables users to create, configure, te
 
 ```
 Changelog:
+- July 09, 2025. Added N8n JSON export functionality and Daytona workspace integration analysis
+- July 09, 2025. Optimized AI prompts for content creator focus with expert N8n developer persona
+- July 09, 2025. Added OpenRouter Cypher-Alpha integration for social media workflow generation
+- July 09, 2025. Implemented React bit animations for building process with progress states
+- July 09, 2025. Created comprehensive N8n social media automation templates
 - July 09, 2025. Theme redesign with dark grays and chrome-like bezels, enhanced React animations
 - July 02, 2025. Initial setup
 ```

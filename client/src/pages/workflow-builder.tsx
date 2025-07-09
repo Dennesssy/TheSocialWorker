@@ -10,6 +10,8 @@ import { WorkflowCanvas } from '@/components/workflow-canvas';
 import { ConfigurationPanel } from '@/components/configuration-panel';
 import { TestingPanel } from '@/components/testing-panel';
 import { DeploymentPipeline } from '@/components/deployment-pipeline';
+import { WorkflowBuildingAnimation } from '@/components/workflow-building-animation';
+import { N8nExport } from '@/components/n8n-export';
 import { apiRequest } from '@/lib/queryClient';
 import { useToast } from '@/hooks/use-toast';
 import { popularTemplates, generatePromptSuggestions } from '@/lib/workflow-utils';
@@ -36,6 +38,9 @@ export default function WorkflowBuilder() {
   const [prompt, setPrompt] = useState('');
   const [selectedNode, setSelectedNode] = useState<WorkflowNode | null>(null);
   const [typewriterText, setTypewriterText] = useState('');
+  const [isBuilding, setIsBuilding] = useState(false);
+  const [buildingStep, setBuildingStep] = useState('');
+  const [buildingProgress, setBuildingProgress] = useState(0);
   const [currentWorkflowId, setCurrentWorkflowId] = useState<number | null>(
     id ? parseInt(id) : null
   );
@@ -82,18 +87,52 @@ export default function WorkflowBuilder() {
 
   const generateWorkflowMutation = useMutation({
     mutationFn: async (data: { prompt: string; name?: string }) => {
+      setIsBuilding(true);
+      setBuildingProgress(0);
+      setBuildingStep('Analyzing your automation needs');
+      
+      // Simulate progress updates
+      const progressSteps = [
+        { step: 'Analyzing your automation needs', progress: 20 },
+        { step: 'Selecting optimal N8n nodes', progress: 40 },
+        { step: 'Connecting social media APIs', progress: 60 },
+        { step: 'Configuring AI content generation', progress: 80 },
+        { step: 'Optimizing workflow efficiency', progress: 100 }
+      ];
+      
+      let currentStep = 0;
+      const progressInterval = setInterval(() => {
+        if (currentStep < progressSteps.length) {
+          setBuildingStep(progressSteps[currentStep].step);
+          setBuildingProgress(progressSteps[currentStep].progress);
+          currentStep++;
+        } else {
+          clearInterval(progressInterval);
+        }
+      }, 1000);
+      
       const response = await apiRequest('POST', '/api/workflows/generate', data);
       return response.json();
     },
     onSuccess: (newWorkflow: Workflow) => {
       setCurrentWorkflowId(newWorkflow.id);
       queryClient.invalidateQueries({ queryKey: [`/api/workflows/${newWorkflow.id}/nodes`] });
-      toast({
-        title: "Workflow generated",
-        description: "Your N8n workflow has been created successfully!",
-      });
+      
+      // Complete the building animation
+      setTimeout(() => {
+        setIsBuilding(false);
+        setBuildingProgress(0);
+        setBuildingStep('');
+        toast({
+          title: "Workflow generated",
+          description: "Your N8n workflow has been created successfully!",
+        });
+      }, 1500);
     },
     onError: (error) => {
+      setIsBuilding(false);
+      setBuildingProgress(0);
+      setBuildingStep('');
       toast({
         title: "Generation failed",
         description: error.message,
@@ -216,10 +255,15 @@ export default function WorkflowBuilder() {
                   <Textarea 
                     value={prompt}
                     onChange={(e) => setPrompt(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        // Redirect to login
+                        window.location.href = '/api/login';
+                      }
+                    }}
                     className="w-full bg-black text-gray-100 border-2 border-gray-600 rounded-xl p-6 min-h-40 placeholder-gray-400 focus:border-blue-500 focus:outline-none transition-all duration-300"
-                    placeholder={`Describe your workflow in natural language... 
-
-Example: ${promptSuggestion}`}
+                    placeholder="Describe your workflow in natural language..."
                   />
                   {!prompt && (
                     <div className="absolute top-6 left-6 pointer-events-none">
@@ -301,9 +345,17 @@ Example: ${promptSuggestion}`}
           </section>
         )}
 
-        {/* Deployment Pipeline */}
-        {currentWorkflowId && workflow?.status !== 'draft' && (
-          <DeploymentPipeline workflowId={currentWorkflowId} />
+        {/* Export & Deployment Section */}
+        {currentWorkflowId && workflow && (
+          <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            {/* N8n Export */}
+            <N8nExport workflow={workflow} />
+            
+            {/* Deployment Pipeline */}
+            {workflow?.status !== 'draft' && (
+              <DeploymentPipeline workflowId={currentWorkflowId} />
+            )}
+          </section>
         )}
 
         {/* Popular Templates Section */}
@@ -429,6 +481,13 @@ Example: ${promptSuggestion}`}
           </div>
         </div>
       </motion.footer>
+      
+      {/* Building Animation Overlay */}
+      <WorkflowBuildingAnimation 
+        isBuilding={isBuilding}
+        currentStep={buildingStep}
+        progress={buildingProgress}
+      />
     </div>
   );
 }

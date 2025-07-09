@@ -4,6 +4,9 @@ import {
   workflowNodes, 
   deployments, 
   testResults,
+  users,
+  type User,
+  type UpsertUser,
   type Workflow, 
   type InsertWorkflow,
   type ChatMessage,
@@ -17,10 +20,17 @@ import {
 } from "@shared/schema";
 
 export interface IStorage {
+  // User operations (required for authentication)
+  getUser(id: string): Promise<User | undefined>;
+  upsertUser(user: UpsertUser): Promise<User>;
+  updateUserUsage(id: string, promptCount: number, cost: number): Promise<User>;
+  resetMonthlyLimits(id: string): Promise<User>;
+  
   // Workflows
   createWorkflow(workflow: InsertWorkflow): Promise<Workflow>;
   getWorkflow(id: number): Promise<Workflow | undefined>;
   getAllWorkflows(): Promise<Workflow[]>;
+  getUserWorkflows(userId: string): Promise<Workflow[]>;
   updateWorkflow(id: number, updates: Partial<InsertWorkflow>): Promise<Workflow>;
   
   // Chat Messages
@@ -43,6 +53,7 @@ export interface IStorage {
 }
 
 export class MemStorage implements IStorage {
+  private users: Map<string, User>;
   private workflows: Map<number, Workflow>;
   private chatMessages: Map<number, ChatMessage>;
   private workflowNodes: Map<number, WorkflowNode>;
@@ -55,6 +66,7 @@ export class MemStorage implements IStorage {
   private currentTestResultId: number;
 
   constructor() {
+    this.users = new Map();
     this.workflows = new Map();
     this.chatMessages = new Map();
     this.workflowNodes = new Map();
@@ -65,6 +77,62 @@ export class MemStorage implements IStorage {
     this.currentNodeId = 1;
     this.currentDeploymentId = 1;
     this.currentTestResultId = 1;
+  }
+
+  // User operations
+  async getUser(id: string): Promise<User | undefined> {
+    return this.users.get(id);
+  }
+
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const existingUser = this.users.get(userData.id);
+    const user: User = {
+      ...userData,
+      createdAt: existingUser?.createdAt || new Date(),
+      updatedAt: new Date(),
+    } as User;
+    
+    this.users.set(userData.id, user);
+    return user;
+  }
+
+  async updateUserUsage(id: string, promptCount: number, cost: number): Promise<User> {
+    const user = this.users.get(id);
+    if (!user) {
+      throw new Error(`User with id ${id} not found`);
+    }
+
+    const updatedUser: User = {
+      ...user,
+      promptCount: (user.promptCount || 0) + promptCount,
+      monthlySpend: String(parseFloat(user.monthlySpend || "0") + cost),
+      updatedAt: new Date(),
+    };
+    
+    this.users.set(id, updatedUser);
+    return updatedUser;
+  }
+
+  async resetMonthlyLimits(id: string): Promise<User> {
+    const user = this.users.get(id);
+    if (!user) {
+      throw new Error(`User with id ${id} not found`);
+    }
+
+    const updatedUser: User = {
+      ...user,
+      promptCount: 0,
+      monthlySpend: "0.00",
+      lastResetDate: new Date(),
+      updatedAt: new Date(),
+    };
+    
+    this.users.set(id, updatedUser);
+    return updatedUser;
+  }
+
+  async getUserWorkflows(userId: string): Promise<Workflow[]> {
+    return Array.from(this.workflows.values()).filter(w => w.userId === userId);
   }
 
   // Workflows

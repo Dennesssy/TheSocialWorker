@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
-import { generateWorkflowFromPrompt, generateChatResponse, validateWorkflowConfiguration } from "./services/openai";
+import { generateSocialMediaWorkflow, generateChatResponse, validateWorkflowConfiguration } from "./services/openrouter";
 import { n8nService } from "./services/n8n";
 import { insertWorkflowSchema, insertChatMessageSchema, insertWorkflowNodeSchema, insertDeploymentSchema, insertTestResultSchema } from "@shared/schema";
 
@@ -36,11 +36,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
           const nodes = await storage.getWorkflowNodes(message.workflowId);
 
           // Generate AI response
-          const aiResponse = await generateChatResponse(message.content, {
-            workflowName: workflow?.name,
-            currentNodes: nodes,
-            chatHistory: chatHistory.map(msg => ({ role: msg.role, content: msg.content }))
-          });
+          const aiResponse = await generateChatResponse(message.content, 
+            chatHistory.map(msg => ({ role: msg.role, content: msg.content }))
+          );
 
           // Save AI response
           const assistantMessage = await storage.createChatMessage({
@@ -126,8 +124,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: 'Prompt is required' });
       }
 
-      // Generate workflow using OpenAI
-      const generatedWorkflow = await generateWorkflowFromPrompt(prompt);
+      // Generate workflow using OpenRouter Cypher-Alpha
+      const generatedWorkflow = await generateSocialMediaWorkflow(prompt, 'anonymous');
       
       // Create workflow in storage
       const workflow = await storage.createWorkflow({
