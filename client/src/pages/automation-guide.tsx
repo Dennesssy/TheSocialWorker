@@ -120,7 +120,7 @@ export default function AutomationGuide() {
                 The Creator Burnout Crisis
               </h2>
               <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-                Content creators are drowning in manual tasks, missing growth opportunities, and burning out faster than ever.
+                Content creators spend more time on chores than creating. Manual tasks, missed opportunities, and burnout are killing creativity.
               </p>
             </div>
 
@@ -184,7 +184,7 @@ export default function AutomationGuide() {
                 How Smart Creators Are Scaling With Automation
               </h2>
               <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-                Top creators discovered the secret: automate the busywork, focus on what matters - creating amazing content.
+                Top creators discovered the secret: automate the chores, focus on what matters - creating amazing content.
               </p>
             </div>
 

@@ -25,10 +25,10 @@ export default function Landing() {
   const [currentPhrase, setCurrentPhrase] = useState(0);
   
   const phrases = [
-    "posting across platforms",
-    "engaging with your audience", 
-    "tracking your analytics",
-    "growing your following"
+    "content creation",
+    "audience engagement", 
+    "analytics tracking",
+    "follower growth"
   ];
 
   useEffect(() => {
@@ -90,16 +90,15 @@ export default function Landing() {
               </div>
 
               <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
-                Stop Wasting Time on{' '}
+                Maximize Content, Minimize{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
-                  {typewriterText}
-                  <span className="animate-pulse">|</span>
+                  Chores
                 </span>
               </h2>
 
               <p className="text-xl text-gray-300 mb-8 leading-relaxed">
-                Join <strong>10,000+ YouTubers and music producers</strong> who automated their content workflows. 
-                Save <strong>20+ hours weekly</strong> with AI-powered automation that grows your audience while you sleep.
+                Join <strong>10,000+ YouTubers and music producers</strong> who automated their content chores. 
+                Focus on creating while AI handles the repetitive tasks - <strong>save 20+ hours weekly</strong> and grow your audience on autopilot.
               </p>
 
               {/* Stats */}
