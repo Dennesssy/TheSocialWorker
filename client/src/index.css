@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(180, 100%, 50%);
+  --primary-foreground: hsl(240, 10%, 3.9%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+  
+  /* Custom metallic colors */
+  --metal-900: hsl(222, 84%, 5%);
+  --metal-800: hsl(215, 28%, 17%);
+  --metal-700: hsl(217, 33%, 22%);
+  --metal-600: hsl(215, 20%, 31%);
+  --metal-500: hsl(220, 13%, 46%);
+  --metal-400: hsl(218, 11%, 58%);
+  --metal-300: hsl(216, 12%, 72%);
+  --metal-200: hsl(220, 13%, 85%);
+  --metal-100: hsl(220, 14%, 92%);
+  
+  /* Teal chrome colors */
+  --teal-chrome-700: hsl(172, 82%, 24%);
+  --teal-chrome-600: hsl(172, 85%, 32%);
+  --teal-chrome-500: hsl(172, 83%, 39%);
+  --teal-chrome-400: hsl(172, 76%, 64%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(180, 100%, 50%);
+  --primary-foreground: hsl(240, 10%, 3.9%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    background: hsl(var(--metal-900));
+    color: hsl(var(--metal-100));
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  .polygon-clip {
+    clip-path: polygon(15px 0%, 100% 0%, calc(100% - 15px) 100%, 0% 100%);
+  }
+  
+  .polygon-card {
+    clip-path: polygon(20px 0%, 100% 0%, calc(100% - 20px) 100%, 0% 100%);
+    position: relative;
+    background: linear-gradient(135deg, hsl(var(--teal-chrome-700)) 0%, hsl(var(--teal-chrome-600)) 100%);
+    padding: 2px;
+  }
+  
+  .polygon-card::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    background: linear-gradient(135deg, hsl(var(--metal-800)) 0%, hsl(var(--metal-700)) 100%);
+    clip-path: polygon(18px 0%, 100% 0%, calc(100% - 18px) 100%, 0% 100%);
+    z-index: -1;
+  }
+  
+  .hexagon {
+    clip-path: polygon(30% 0%, 70% 0%, 100% 50%, 70% 100%, 30% 100%, 0% 50%);
+  }
+  
+  .metal-text {
+    background: linear-gradient(135deg, hsl(var(--metal-300)) 0%, hsl(var(--metal-100)) 50%, hsl(var(--metal-200)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .shimmer-effect {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .shimmer-effect::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.4) 50%, transparent 100%);
+    animation: shimmer 2s infinite;
+  }
+  
+  .flowing-line {
+    stroke-dasharray: 10 5;
+    animation: flow 3s linear infinite;
+  }
+  
+  .bg-metal-gradient {
+    background: linear-gradient(135deg, hsl(var(--metal-500)) 0%, hsl(var(--metal-600)) 50%, hsl(var(--metal-700)) 100%);
+  }
+  
+  .bg-chrome-gradient {
+    background: linear-gradient(135deg, hsl(var(--metal-100)) 0%, hsl(var(--metal-200)) 50%, hsl(var(--metal-300)) 100%);
+  }
+  
+  .bg-teal-metal {
+    background: linear-gradient(135deg, hsl(var(--teal-chrome-500)) 0%, hsl(var(--teal-chrome-600)) 50%, hsl(var(--teal-chrome-700)) 100%);
+  }
+}
+
+@layer utilities {
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(20, 184, 166, 0.3); }
+    50% { box-shadow: 0 0 30px rgba(20, 184, 166, 0.6); }
+  }
+  
+  @keyframes flow {
+    0%, 100% { stroke-dashoffset: 0; }
+    50% { stroke-dashoffset: 20; }
+  }
+  
+  .animate-shimmer {
+    animation: shimmer 2s infinite linear;
+  }
+  
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  
+  .animate-flow {
+    animation: flow 3s ease-in-out infinite;
+  }
+}
