@@ -10,8 +10,9 @@ const openrouter = new OpenAI({
   },
 });
 
-// Cost per token for budget tracking
-const CYPHER_ALPHA_COST_PER_TOKEN = 0.000003; // $0.003 per 1k tokens
+// Cost per token for budget tracking - GPT-4.1 Nano pricing
+const GPT_4_NANO_INPUT_COST = 0.0003; // $0.0003 per 1k input tokens
+const GPT_4_NANO_OUTPUT_COST = 0.0012; // $0.0012 per 1k output tokens
 
 export interface N8nWorkflowNode {
   id: string;

@@ -3,6 +3,7 @@ import { Link } from 'wouter';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { HexagonIcon, PolygonCard, ChromeButton } from '@/components/polygon-card';
+import { AutomationVisualization, AutomationCostCalculator } from '@/components/automation-visualization';
 import { 
   Play, 
   Music, 
@@ -187,6 +188,46 @@ export default function Landing() {
                   </div>
                 </div>
               </PolygonCard>
+            </motion.div>
+          </div>
+        </motion.section>
+
+        {/* How It Works - 3D Visualization */}
+        <motion.section
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="py-20 bg-gray-900/30"
+        >
+          <div className="max-w-6xl mx-auto px-4">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl font-bold chrome-text mb-6">
+                See Your Audio Become Posts Automatically
+              </h2>
+              <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+                Watch how your new audio becomes Twitter posts twice daily using ultra-low cost GPT-4.1 Nano.
+                Total cost for a week of automation: under $0.02
+              </p>
+            </div>
+
+            {/* 3D Automation Visualization */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6 }}
+              className="mb-16"
+            >
+              <AutomationVisualization />
+            </motion.div>
+
+            {/* Cost Calculator */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8 }}
+              className="max-w-md mx-auto"
+            >
+              <AutomationCostCalculator />
             </motion.div>
           </div>
         </motion.section>
