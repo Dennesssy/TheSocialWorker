@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { PolygonCard, HexagonIcon, ChromeButton } from '@/components/polygon-card';
-import { ChatAssistant } from '@/components/chat-assistant';
+import { ModernChatAssistant } from '@/components/modern-chat-assistant';
 import { WorkflowCanvas } from '@/components/workflow-canvas';
 import { ConfigurationPanel } from '@/components/configuration-panel';
 import { TestingPanel } from '@/components/testing-panel';
@@ -315,7 +315,7 @@ export default function WorkflowBuilder() {
           <section className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
             {/* Chat Assistant Panel */}
             <div className="lg:col-span-1">
-              <ChatAssistant workflowId={currentWorkflowId} />
+              <ModernChatAssistant workflowId={currentWorkflowId} />
             </div>
 
             {/* Visual Workflow Builder */}
