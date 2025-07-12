@@ -118,14 +118,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Generate workflow from prompt
   app.post('/api/workflows/generate', async (req, res) => {
     try {
+      console.log('Generating workflow with prompt:', req.body.prompt);
       const { prompt, name } = req.body;
       
       if (!prompt) {
         return res.status(400).json({ message: 'Prompt is required' });
       }
 
-      // Generate workflow using OpenRouter Cypher-Alpha
+      console.log('Calling generateSocialMediaWorkflow...');
+      // Generate workflow using OpenRouter DeepSeek
       const generatedWorkflow = await generateSocialMediaWorkflow(prompt, 'anonymous');
+      console.log('Generated workflow successfully:', generatedWorkflow.name);
       
       // Create workflow in storage
       const workflow = await storage.createWorkflow({
@@ -149,8 +152,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
+      console.log('Workflow created with ID:', workflow.id);
       res.json(workflow);
     } catch (error) {
+      console.error('Error generating workflow:', error);
       res.status(500).json({ message: error instanceof Error ? error.message : 'Failed to generate workflow' });
     }
   });
