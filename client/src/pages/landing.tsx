@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { HexagonIcon, PolygonCard, ChromeButton } from '@/components/polygon-card';
 import { AutomationVisualization, AutomationCostCalculator } from '@/components/automation-visualization';
+import { CentralNavigation } from '@/components/central-navigation';
+import { AnimatedWorkflowCanvas } from '@/components/animated-workflow-canvas';
 import { 
   Play, 
   Music, 
@@ -18,7 +20,9 @@ import {
   Users,
   BarChart3,
   Rocket,
-  Cpu
+  Cpu,
+  BookOpen,
+  Smartphone
 } from 'lucide-react';
 
 export default function Landing() {
@@ -53,16 +57,13 @@ export default function Landing() {
   }, [currentPhrase]);
 
   return (
-    <>
-      {/* SEO Meta Tags */}
-      <title>AI Workflow Automation for Content Creators | N8n Studio</title>
-      <meta name="description" content="Transform your content creation workflow with AI-powered automation. Perfect for YouTubers, music producers, and social media creators. Stop manual posting, start growing your audience automatically." />
-      <meta property="og:title" content="AI Workflow Automation for Content Creators | N8n Studio" />
-      <meta property="og:description" content="Join 10,000+ creators automating their social media workflows. Save 20+ hours weekly with intelligent automation designed for YouTubers and music producers." />
-      <meta property="og:type" content="website" />
-      <meta name="keywords" content="content creator automation, YouTube automation, music producer tools, social media automation, N8n workflows, content scheduling" />
-
-      <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 text-gray-100">
+    <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 text-gray-100 relative overflow-hidden">
+        {/* Animated Background Canvas */}
+        <AnimatedWorkflowCanvas />
+        
+        {/* Navigation */}
+        <CentralNavigation />
+        
         {/* Hero Section */}
         <motion.section 
           initial={{ opacity: 0 }}
@@ -372,6 +373,93 @@ export default function Landing() {
           </div>
         </motion.section>
 
+        {/* Blog Section */}
+        <motion.section
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="py-20 bg-gray-900/30"
+        >
+          <div className="max-w-7xl mx-auto px-4">
+            <div className="text-center mb-16">
+              <h3 className="text-4xl font-bold chrome-text mb-6">
+                Learn Automation Strategies
+              </h3>
+              <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+                Discover proven automation techniques from successful content creators and music producers.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-8">
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.3 }}
+              >
+                <Link href="/blog/maximize-content-minimize-complacency">
+                  <PolygonCard className="h-full p-6 hover:shadow-2xl transition-all duration-300 cursor-pointer" shimmer animate>
+                    <div className="flex items-start space-x-4 mb-4">
+                      <HexagonIcon className="w-12 h-12" color="blue" glow>
+                        <TrendingUp className="text-white text-lg" />
+                      </HexagonIcon>
+                      <div className="flex-1">
+                        <h4 className="text-xl font-bold text-white mb-2">
+                          Maximize Content, Minimize Complacency
+                        </h4>
+                        <p className="text-gray-300 text-sm mb-3">
+                          Transform your social media strategy with intelligent automation. Learn how top creators scale their content while maintaining authentic engagement.
+                        </p>
+                        <div className="flex items-center space-x-4 text-xs text-gray-400">
+                          <span>8 min read</span>
+                          <span>•</span>
+                          <span>Social Media Strategy</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-blue-300 text-sm font-medium">Read Article</span>
+                      <ArrowRight className="w-4 h-4 text-blue-300" />
+                    </div>
+                  </PolygonCard>
+                </Link>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, x: 30 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.5 }}
+              >
+                <Link href="/blog/apple-shortcuts-automation">
+                  <PolygonCard className="h-full p-6 hover:shadow-2xl transition-all duration-300 cursor-pointer" shimmer animate>
+                    <div className="flex items-start space-x-4 mb-4">
+                      <HexagonIcon className="w-12 h-12" color="green" glow>
+                        <Smartphone className="text-white text-lg" />
+                      </HexagonIcon>
+                      <div className="flex-1">
+                        <h4 className="text-xl font-bold text-white mb-2">
+                          Automate with Apple Shortcuts
+                        </h4>
+                        <p className="text-gray-300 text-sm mb-3">
+                          Discover powerful Apple Shortcuts that transform your iPhone into a content creation powerhouse. One-tap automation for all platforms.
+                        </p>
+                        <div className="flex items-center space-x-4 text-xs text-gray-400">
+                          <span>12 min read</span>
+                          <span>•</span>
+                          <span>iOS Automation</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-green-300 text-sm font-medium">Read Guide</span>
+                      <ArrowRight className="w-4 h-4 text-green-300" />
+                    </div>
+                  </PolygonCard>
+                </Link>
+              </motion.div>
+            </div>
+          </div>
+        </motion.section>
+
         {/* CTA Section */}
         <motion.section
           initial={{ opacity: 0, y: 50 }}
@@ -464,6 +552,5 @@ export default function Landing() {
           </div>
         </footer>
       </div>
-    </>
   );
 }

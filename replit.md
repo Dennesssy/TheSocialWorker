@@ -112,6 +112,11 @@ This is a full-stack web application that enables users to create, configure, te
 
 ```
 Changelog:
+- July 13, 2025. Added central navigation with shadcn/framer motion animations and spinning elements
+- July 13, 2025. Created animated workflow canvas background cycling through automation workflows
+- July 13, 2025. Added "Maximize content, minimize complacency" blog section with SEO optimization
+- July 13, 2025. Created Apple Shortcuts automation guide as third SEO-optimized blog feature
+- July 13, 2025. Integrated central navigation across all pages with modern dark theme
 - July 09, 2025. Created SEO-optimized landing pages targeting YouTubers and music producers
 - July 09, 2025. Added N8n JSON export functionality and Daytona workspace integration analysis
 - July 09, 2025. Optimized AI prompts for content creator focus with expert N8n developer persona

@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { PolygonCard, HexagonIcon, ChromeButton } from '@/components/polygon-card';
+import { CentralNavigation } from '@/components/central-navigation';
 import { ModernChatAssistant } from '@/components/modern-chat-assistant';
 import { WorkflowCanvas } from '@/components/workflow-canvas';
 import { ConfigurationPanel } from '@/components/configuration-panel';

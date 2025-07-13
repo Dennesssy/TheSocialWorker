@@ -7,6 +7,8 @@ import Landing from "@/pages/landing";
 import WorkflowBuilder from "@/pages/workflow-builder";
 import WhatIsN8n from "@/pages/what-is-n8n";
 import AutomationGuide from "@/pages/automation-guide";
+import BlogAutomationContent from "@/pages/blog-automation-content";
+import BlogAppleShortcuts from "@/pages/blog-apple-shortcuts";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -17,6 +19,8 @@ function Router() {
       <Route path="/workflow/:id" component={WorkflowBuilder} />
       <Route path="/what-is-n8n" component={WhatIsN8n} />
       <Route path="/automation-guide" component={AutomationGuide} />
+      <Route path="/blog/maximize-content-minimize-complacency" component={BlogAutomationContent} />
+      <Route path="/blog/apple-shortcuts-automation" component={BlogAppleShortcuts} />
       <Route component={NotFound} />
     </Switch>
   );
