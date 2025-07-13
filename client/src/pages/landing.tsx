@@ -24,8 +24,10 @@ import {
   BookOpen,
   Smartphone
 } from 'lucide-react';
+import { useAuth } from '@/hooks/useAuth';
 
 export default function Landing() {
+  const { isAuthenticated, isLoading, user } = useAuth();
   const [typewriterText, setTypewriterText] = useState('');
   const [currentPhrase, setCurrentPhrase] = useState(0);
   
@@ -130,18 +132,41 @@ export default function Landing() {
 
               {/* CTA Buttons */}
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/builder">
-                  <ChromeButton variant="primary" className="text-lg px-8 py-4 w-full sm:w-auto">
-                    <Rocket className="w-5 h-5 mr-2" />
-                    Start Automating Free
-                  </ChromeButton>
-                </Link>
-                <Link href="/what-is-n8n">
-                  <ChromeButton variant="secondary" className="text-lg px-8 py-4 w-full sm:w-auto">
-                    <Play className="w-5 h-5 mr-2" />
-                    See How It Works
-                  </ChromeButton>
-                </Link>
+                {isAuthenticated ? (
+                  <>
+                    <Link href="/dashboard">
+                      <ChromeButton variant="primary" className="text-lg px-8 py-4 w-full sm:w-auto">
+                        <BarChart3 className="w-5 h-5 mr-2" />
+                        Go to Dashboard
+                      </ChromeButton>
+                    </Link>
+                    <Link href="/builder">
+                      <ChromeButton variant="secondary" className="text-lg px-8 py-4 w-full sm:w-auto">
+                        <Rocket className="w-5 h-5 mr-2" />
+                        Create Workflow
+                      </ChromeButton>
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <ChromeButton 
+                      variant="primary" 
+                      className="text-lg px-8 py-4 w-full sm:w-auto"
+                      onClick={() => window.location.href = '/onboarding'}
+                    >
+                      <Rocket className="w-5 h-5 mr-2" />
+                      Get Started Free
+                    </ChromeButton>
+                    <ChromeButton 
+                      variant="secondary" 
+                      className="text-lg px-8 py-4 w-full sm:w-auto"
+                      onClick={() => window.location.href = '/api/login'}
+                    >
+                      <Play className="w-5 h-5 mr-2" />
+                      Login
+                    </ChromeButton>
+                  </>
+                )}
               </div>
 
               <p className="text-sm text-gray-400 mt-4">

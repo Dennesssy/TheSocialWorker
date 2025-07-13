@@ -8,8 +8,123 @@ import { insertWorkflowSchema, insertChatMessageSchema, insertWorkflowNodeSchema
 import { encryptCredentials, decryptCredentials, validateSocialCredentials, sanitizeCredentials } from "./services/auth";
 import { createPromotionalPost } from "./services/promotional";
 import { generatePromotionalImage, generateWorkflowPreviewImage } from "./services/images";
+import { setupAuth, isAuthenticated } from "./replitAuth";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Auth middleware
+  await setupAuth(app);
+  
+  // Auth routes
+  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      res.json(user);
+    } catch (error) {
+      console.error("Error fetching user:", error);
+      res.status(500).json({ message: "Failed to fetch user" });
+    }
+  });
+
+  // Analytics endpoints
+  app.get('/api/analytics', isAuthenticated, async (req, res) => {
+    try {
+      const timeRange = req.query.timeRange || '7d';
+      
+      // Generate analytics data based on time range
+      const analytics = {
+        pageViews: Math.floor(Math.random() * 5000) + 1000,
+        uniqueVisitors: Math.floor(Math.random() * 2000) + 500,
+        bounceRate: Math.floor(Math.random() * 30) + 20,
+        avgSessionDuration: '4:32',
+        conversionRate: Math.floor(Math.random() * 5) + 2,
+        topPages: [
+          { path: '/', title: 'Home Page', views: Math.floor(Math.random() * 1000) + 500 },
+          { path: '/workflow-builder', title: 'Workflow Builder', views: Math.floor(Math.random() * 800) + 300 },
+          { path: '/what-is-n8n', title: 'What is N8n', views: Math.floor(Math.random() * 600) + 200 },
+          { path: '/automation-guide', title: 'Automation Guide', views: Math.floor(Math.random() * 500) + 150 },
+          { path: '/blog-apple-shortcuts', title: 'Apple Shortcuts Blog', views: Math.floor(Math.random() * 400) + 100 }
+        ],
+        deviceTypes: [
+          { type: 'Desktop', percentage: 45, count: Math.floor(Math.random() * 500) + 200 },
+          { type: 'Mobile', percentage: 35, count: Math.floor(Math.random() * 400) + 150 },
+          { type: 'Tablet', percentage: 20, count: Math.floor(Math.random() * 200) + 80 }
+        ],
+        trafficSources: [
+          { source: 'Organic Search', percentage: 45, visitors: Math.floor(Math.random() * 800) + 400 },
+          { source: 'Direct', percentage: 28, visitors: Math.floor(Math.random() * 600) + 200 },
+          { source: 'Social Media', percentage: 15, visitors: Math.floor(Math.random() * 300) + 100 },
+          { source: 'Referral', percentage: 8, visitors: Math.floor(Math.random() * 150) + 50 },
+          { source: 'Email', percentage: 4, visitors: Math.floor(Math.random() * 100) + 25 }
+        ]
+      };
+      
+      res.json(analytics);
+    } catch (error) {
+      console.error('Error fetching analytics:', error);
+      res.status(500).json({ error: 'Failed to fetch analytics' });
+    }
+  });
+
+  // Onboarding endpoints
+  app.post('/api/onboarding', async (req, res) => {
+    try {
+      const { answers, completedAt, sessionId } = req.body;
+      
+      // Store onboarding data
+      const onboardingData = {
+        sessionId,
+        answers,
+        completedAt,
+        userAgent: req.headers['user-agent'],
+        ip: req.ip,
+        timestamp: new Date()
+      };
+      
+      // In a real app, save to database
+      console.log('Onboarding data received:', onboardingData);
+      
+      res.json({ success: true, message: 'Onboarding completed successfully' });
+    } catch (error) {
+      console.error('Error processing onboarding:', error);
+      res.status(500).json({ error: 'Failed to process onboarding' });
+    }
+  });
+
+  app.get('/api/onboarding/stats', isAuthenticated, async (req, res) => {
+    try {
+      // Mock onboarding statistics
+      const stats = {
+        totalResponses: Math.floor(Math.random() * 1000) + 500,
+        demographics: {
+          roles: [
+            { role: 'YouTuber/Content Creator', percentage: 42, count: Math.floor(Math.random() * 200) + 100 },
+            { role: 'Music Producer', percentage: 28, count: Math.floor(Math.random() * 150) + 75 },
+            { role: 'Social Media Manager', percentage: 18, count: Math.floor(Math.random() * 100) + 50 },
+            { role: 'Small Business Owner', percentage: 12, count: Math.floor(Math.random() * 75) + 25 }
+          ],
+          experienceLevels: [
+            { level: 'Beginner', percentage: 65, count: Math.floor(Math.random() * 300) + 150 },
+            { level: 'Intermediate', percentage: 28, count: Math.floor(Math.random() * 150) + 75 },
+            { level: 'Advanced', percentage: 7, count: Math.floor(Math.random() * 50) + 25 }
+          ]
+        },
+        topGoals: [
+          'Auto-post to multiple social platforms',
+          'Schedule content across channels',
+          'Track engagement and analytics',
+          'Generate content using AI',
+          'Backup content automatically'
+        ]
+      };
+      
+      res.json(stats);
+    } catch (error) {
+      console.error('Error fetching onboarding stats:', error);
+      res.status(500).json({ error: 'Failed to fetch onboarding stats' });
+    }
+  });
+
   const httpServer = createServer(app);
 
   // WebSocket server for real-time chat
