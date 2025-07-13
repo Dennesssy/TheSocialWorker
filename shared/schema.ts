@@ -27,6 +27,7 @@ export const users = pgTable("users", {
   stripeCustomerId: varchar("stripe_customer_id"),
   stripeSubscriptionId: varchar("stripe_subscription_id"),
   apiCredentials: jsonb("api_credentials"), // encrypted storage for user's own API keys
+  hasCompletedFirstTest: boolean("has_completed_first_test").default(false),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });

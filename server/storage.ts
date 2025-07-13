@@ -25,6 +25,8 @@ export interface IStorage {
   upsertUser(user: UpsertUser): Promise<User>;
   updateUserUsage(id: string, promptCount: number, cost: number): Promise<User>;
   resetMonthlyLimits(id: string): Promise<User>;
+  updateUserCredentials(id: string, credentials: any): Promise<User>;
+  updateUserFirstTest(id: string, completed: boolean): Promise<User>;
   
   // Workflows
   createWorkflow(workflow: InsertWorkflow): Promise<Workflow>;
@@ -127,6 +129,38 @@ export class MemStorage implements IStorage {
       updatedAt: new Date(),
     };
     
+    this.users.set(id, updatedUser);
+    return updatedUser;
+  }
+
+  async updateUserCredentials(id: string, credentials: any): Promise<User> {
+    const user = this.users.get(id);
+    if (!user) {
+      throw new Error(`User with id ${id} not found`);
+    }
+
+    const updatedUser: User = {
+      ...user,
+      apiCredentials: credentials,
+      updatedAt: new Date(),
+    };
+
+    this.users.set(id, updatedUser);
+    return updatedUser;
+  }
+
+  async updateUserFirstTest(id: string, completed: boolean): Promise<User> {
+    const user = this.users.get(id);
+    if (!user) {
+      throw new Error(`User with id ${id} not found`);
+    }
+
+    const updatedUser: User = {
+      ...user,
+      hasCompletedFirstTest: completed,
+      updatedAt: new Date(),
+    };
+
     this.users.set(id, updatedUser);
     return updatedUser;
   }

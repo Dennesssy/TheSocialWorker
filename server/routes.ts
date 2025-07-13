@@ -5,6 +5,9 @@ import { storage } from "./storage";
 import { generateSocialMediaWorkflow, generateChatResponse, validateWorkflowConfiguration } from "./services/openrouter";
 import { n8nService } from "./services/n8n";
 import { insertWorkflowSchema, insertChatMessageSchema, insertWorkflowNodeSchema, insertDeploymentSchema, insertTestResultSchema } from "@shared/schema";
+import { encryptCredentials, decryptCredentials, validateSocialCredentials, sanitizeCredentials } from "./services/auth";
+import { createPromotionalPost } from "./services/promotional";
+import { generatePromotionalImage, generateWorkflowPreviewImage } from "./services/images";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
@@ -69,6 +72,181 @@ export async function registerRoutes(app: Express): Promise<Server> {
     ws.on('close', () => {
       connectedClients.delete(clientId);
     });
+  });
+
+  // Social media credential endpoints
+  app.post('/api/auth/credentials', async (req, res) => {
+    try {
+      const { userId, credentials } = req.body;
+      
+      if (!userId || !credentials) {
+        return res.status(400).json({ error: 'User ID and credentials required' });
+      }
+
+      // Validate credentials
+      const validCredentials = credentials.filter(validateSocialCredentials);
+      if (validCredentials.length === 0) {
+        return res.status(400).json({ error: 'No valid credentials provided' });
+      }
+
+      // Encrypt and store credentials
+      const encryptedCredentials = encryptCredentials(validCredentials);
+      
+      // Update user with encrypted credentials
+      const user = await storage.getUser(userId);
+      if (!user) {
+        return res.status(404).json({ error: 'User not found' });
+      }
+
+      // Store in apiCredentials field (which will be encrypted)
+      const updatedApiCredentials = {
+        ...user.apiCredentials || {},
+        socialMedia: encryptedCredentials
+      };
+
+      await storage.updateUserCredentials(userId, updatedApiCredentials);
+
+      // Return sanitized credentials (no tokens)
+      const sanitizedCredentials = validCredentials.map(sanitizeCredentials);
+      res.json({ 
+        success: true, 
+        credentials: sanitizedCredentials,
+        message: `Connected ${validCredentials.length} social media account(s)`
+      });
+
+    } catch (error) {
+      console.error('Error storing credentials:', error);
+      res.status(500).json({ error: 'Failed to store credentials' });
+    }
+  });
+
+  app.get('/api/auth/credentials/:userId', async (req, res) => {
+    try {
+      const { userId } = req.params;
+      
+      const user = await storage.getUser(userId);
+      if (!user) {
+        return res.status(404).json({ error: 'User not found' });
+      }
+
+      const encryptedData = user.apiCredentials?.socialMedia;
+      if (!encryptedData) {
+        return res.json({ credentials: [] });
+      }
+
+      const credentials = decryptCredentials(encryptedData);
+      const sanitizedCredentials = credentials.map(sanitizeCredentials);
+      
+      res.json({ credentials: sanitizedCredentials });
+
+    } catch (error) {
+      console.error('Error retrieving credentials:', error);
+      res.status(500).json({ error: 'Failed to retrieve credentials' });
+    }
+  });
+
+  // Workflow testing with promotional post
+  app.post('/api/workflows/:id/test-with-promo', async (req, res) => {
+    try {
+      const workflowId = parseInt(req.params.id);
+      const { userId } = req.body;
+
+      const workflow = await storage.getWorkflow(workflowId);
+      if (!workflow) {
+        return res.status(404).json({ error: 'Workflow not found' });
+      }
+
+      const user = await storage.getUser(userId);
+      if (!user) {
+        return res.status(404).json({ error: 'User not found' });
+      }
+
+      // Check if this is the user's first test
+      const isFirstTest = !user.hasCompletedFirstTest;
+
+      // Test the workflow normally
+      const testResults = await n8nService.testWorkflow(workflowId.toString(), workflow.n8nWorkflow);
+
+      let promotionalResults = [];
+      
+      // If it's the first test and workflow passes, create promotional post
+      if (isFirstTest && testResults.every(result => result.status === 'success')) {
+        const userCredentials = user.apiCredentials?.socialMedia 
+          ? decryptCredentials(user.apiCredentials.socialMedia) 
+          : null;
+
+        if (userCredentials && userCredentials.length > 0) {
+          promotionalResults = await createPromotionalPost(
+            userId, 
+            workflow.name, 
+            userCredentials
+          );
+
+          // Mark user as having completed first test
+          await storage.updateUserFirstTest(userId, true);
+        }
+      }
+
+      // Store test results
+      for (const result of testResults) {
+        await storage.createTestResult({
+          workflowId,
+          nodeId: result.nodeId,
+          status: result.status,
+          executionTime: result.executionTime,
+          output: result.output,
+          errorMessage: result.errorMessage
+        });
+      }
+
+      res.json({
+        testResults,
+        promotionalResults,
+        isFirstTest,
+        message: isFirstTest && promotionalResults.length > 0 
+          ? 'Congratulations! Your first workflow test was successful and we\'ve posted a promotional message to your connected social accounts.'
+          : 'Workflow test completed successfully.'
+      });
+
+    } catch (error) {
+      console.error('Error testing workflow with promo:', error);
+      res.status(500).json({ error: 'Failed to test workflow' });
+    }
+  });
+
+  // Generate promotional images
+  app.post('/api/images/promotional', async (req, res) => {
+    try {
+      const { message } = req.body;
+      
+      if (!message) {
+        return res.status(400).json({ error: 'Message required' });
+      }
+
+      const image = generatePromotionalImage(message);
+      res.json(image);
+
+    } catch (error) {
+      console.error('Error generating promotional image:', error);
+      res.status(500).json({ error: 'Failed to generate image' });
+    }
+  });
+
+  app.post('/api/images/workflow-preview', async (req, res) => {
+    try {
+      const { workflowName, nodeCount } = req.body;
+      
+      if (!workflowName || !nodeCount) {
+        return res.status(400).json({ error: 'Workflow name and node count required' });
+      }
+
+      const image = generateWorkflowPreviewImage(workflowName, nodeCount);
+      res.json(image);
+
+    } catch (error) {
+      console.error('Error generating workflow preview:', error);
+      res.status(500).json({ error: 'Failed to generate preview' });
+    }
   });
 
   // Workflow endpoints

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { PolygonCard, HexagonIcon, ChromeButton } from '@/components/polygon-card';
 import { CentralNavigation } from '@/components/central-navigation';
+import { SocialAuth } from '@/components/social-auth';
 import { ModernChatAssistant } from '@/components/modern-chat-assistant';
 import { WorkflowCanvas } from '@/components/workflow-canvas';
 import { ConfigurationPanel } from '@/components/configuration-panel';
@@ -30,7 +31,8 @@ import {
   Rocket,
   Sparkles,
   Cpu,
-  Zap
+  Zap,
+  Shield
 } from 'lucide-react';
 import type { Workflow, WorkflowNode } from '@shared/schema';
 
@@ -45,6 +47,9 @@ export default function WorkflowBuilder() {
   const [currentWorkflowId, setCurrentWorkflowId] = useState<number | null>(
     id ? parseInt(id) : null
   );
+  const [showSocialAuth, setShowSocialAuth] = useState(false);
+  const [socialCredentials, setSocialCredentials] = useState([]);
+  const [activeTab, setActiveTab] = useState('build'); // build, config, test, deploy, auth
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -176,6 +181,37 @@ export default function WorkflowBuilder() {
       setPrompt(template.description);
     }
   };
+
+  const handleCredentialsStored = (credentials: any[]) => {
+    setSocialCredentials(credentials);
+    setShowSocialAuth(false);
+    toast({
+      title: "Credentials Secured",
+      description: `Connected ${credentials.length} social media account(s) successfully.`,
+    });
+  };
+
+  const testWorkflowWithPromo = useMutation({
+    mutationFn: async (workflowId: number) => {
+      const response = await apiRequest('POST', `/api/workflows/${workflowId}/test-with-promo`, {
+        userId: 'demo-user-123' // In real app, get from authentication
+      });
+      return response.json();
+    },
+    onSuccess: (result) => {
+      toast({
+        title: result.isFirstTest ? "First Test Complete!" : "Test Complete",
+        description: result.message,
+      });
+    },
+    onError: (error) => {
+      toast({
+        title: "Test Failed",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
+  });
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 text-gray-100">
@@ -341,8 +377,93 @@ export default function WorkflowBuilder() {
               workflowId={currentWorkflowId}
             />
 
-            {/* Testing & Validation */}
-            <TestingPanel workflowId={currentWorkflowId} />
+            {/* Testing & Social Auth Panel */}
+            <PolygonCard className="glass-panel" shimmer>
+              <div className="mb-6">
+                <h3 className="text-xl font-semibold text-white mb-4 flex items-center">
+                  <Shield className="w-5 h-5 mr-2" />
+                  Secure Testing & Authentication
+                </h3>
+                
+                <div className="flex space-x-2 mb-6">
+                  <Button
+                    variant={activeTab === 'test' ? 'default' : 'outline'}
+                    onClick={() => setActiveTab('test')}
+                    size="sm"
+                  >
+                    Test Workflow
+                  </Button>
+                  <Button
+                    variant={activeTab === 'auth' ? 'default' : 'outline'}
+                    onClick={() => setActiveTab('auth')}
+                    size="sm"
+                  >
+                    Connect Social Media
+                  </Button>
+                </div>
+
+                {activeTab === 'test' && (
+                  <div className="space-y-4">
+                    <TestingPanel workflowId={currentWorkflowId} />
+                    
+                    {socialCredentials.length > 0 && (
+                      <div className="mt-6 p-4 bg-green-950/20 border border-green-500/30 rounded-lg">
+                        <h4 className="text-green-400 font-medium mb-2">Promotional First Test</h4>
+                        <p className="text-sm text-green-300 mb-3">
+                          Your first successful test will automatically post: "🤖 I hired my first AI agent to automate this for me - try it FREE today!"
+                        </p>
+                        <Button
+                          onClick={() => currentWorkflowId && testWorkflowWithPromo.mutate(currentWorkflowId)}
+                          disabled={testWorkflowWithPromo.isPending}
+                          className="w-full"
+                        >
+                          {testWorkflowWithPromo.isPending ? 'Testing & Posting...' : 'Test with Promo Post'}
+                        </Button>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {activeTab === 'auth' && (
+                  <div className="space-y-4">
+                    {socialCredentials.length === 0 ? (
+                      <div className="space-y-4">
+                        <p className="text-gray-300 text-sm">
+                          Connect your social media accounts to enable automated posting during workflow tests.
+                        </p>
+                        <SocialAuth 
+                          userId="demo-user-123" 
+                          onCredentialsStored={handleCredentialsStored}
+                        />
+                      </div>
+                    ) : (
+                      <div className="space-y-4">
+                        <div className="flex items-center space-x-2 text-green-400">
+                          <Shield className="w-4 h-4" />
+                          <span className="text-sm font-medium">
+                            {socialCredentials.length} account(s) connected securely
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2">
+                          {socialCredentials.map((cred: any, index) => (
+                            <div key={index} className="p-2 bg-gray-800 rounded text-sm">
+                              {cred.platform}: {cred.accountName || cred.accountId}
+                            </div>
+                          ))}
+                        </div>
+                        <Button
+                          onClick={() => setShowSocialAuth(true)}
+                          variant="outline"
+                          size="sm"
+                        >
+                          Add More Accounts
+                        </Button>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </PolygonCard>
           </section>
         )}
 
