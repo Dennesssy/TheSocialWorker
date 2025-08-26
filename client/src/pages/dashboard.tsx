@@ -7,7 +7,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CentralNavigation } from '@/components/central-navigation';
 import { HexagonIcon, PolygonCard } from '@/components/polygon-card';
 import { useQuery } from '@tanstack/react-query';
-import { useEffect } from 'react';
 import { setPageMetadata } from '@/lib/seo';
 import { apiRequest } from '@/lib/queryClient';
 import { 

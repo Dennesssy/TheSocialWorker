@@ -22,7 +22,8 @@ import {
   Rocket,
   Cpu,
   BookOpen,
-  Smartphone
+  Smartphone,
+  MessageSquare
 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { setPageMetadata } from '@/lib/seo';
@@ -268,6 +269,114 @@ export default function Landing() {
             >
               <AutomationCostCalculator />
             </motion.div>
+          </div>
+        </motion.section>
+
+        {/* Templates Preview Section */}
+        <motion.section 
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.8 }}
+          className="py-20 bg-gray-900/30"
+        >
+          <div className="max-w-7xl mx-auto px-4">
+            <div className="text-center mb-12">
+              <h3 className="text-4xl font-bold chrome-text mb-6">
+                Ready-to-Use Templates
+              </h3>
+              <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+                Start with proven workflows designed by AI for content creators. 
+                Copy, customize, and deploy in minutes.
+              </p>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+              {[
+                {
+                  title: "YouTube to Multi-Platform",
+                  description: "Auto-share videos across Instagram, Twitter, LinkedIn & TikTok with platform-specific captions",
+                  icon: Youtube,
+                  platforms: ["YouTube", "Instagram", "Twitter", "TikTok"],
+                  time: "15 min setup",
+                  difficulty: "Beginner"
+                },
+                {
+                  title: "Music Release Automation", 
+                  description: "Promote new releases across streaming platforms and social media automatically",
+                  icon: Music,
+                  platforms: ["Spotify", "Apple Music", "Instagram", "Twitter"],
+                  time: "20 min setup",
+                  difficulty: "Intermediate"
+                },
+                {
+                  title: "Smart Engagement Monitor",
+                  description: "Track comments, mentions & DMs with auto-responses and Discord notifications",
+                  icon: MessageSquare,
+                  platforms: ["YouTube", "Instagram", "Twitter", "Discord"],
+                  time: "25 min setup",
+                  difficulty: "Intermediate"
+                }
+              ].map((template, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 1 + index * 0.2 }}
+                >
+                  <PolygonCard className="h-full hover:scale-105 transition-transform cursor-pointer" shimmer>
+                    <div className="p-6 space-y-4">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-3">
+                          <HexagonIcon color="blue" glow className="w-12 h-12">
+                            <template.icon className="text-white" />
+                          </HexagonIcon>
+                          <div>
+                            <h4 className="font-semibold text-white">{template.title}</h4>
+                            <p className="text-xs text-gray-400">{template.difficulty} • {template.time}</p>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <p className="text-gray-300 text-sm leading-relaxed">{template.description}</p>
+                      
+                      <div className="space-y-3">
+                        <div className="flex flex-wrap gap-2">
+                          {template.platforms.map((platform) => (
+                            <span 
+                              key={platform} 
+                              className="px-2 py-1 bg-gray-700/50 rounded text-xs text-gray-300 border border-gray-600"
+                            >
+                              {platform}
+                            </span>
+                          ))}
+                        </div>
+                        
+                        <Button
+                          onClick={() => window.location.href = '/templates'}
+                          variant="outline" 
+                          size="sm"
+                          className="w-full"
+                        >
+                          Use Template
+                          <ArrowRight className="w-3 h-3 ml-2" />
+                        </Button>
+                      </div>
+                    </div>
+                  </PolygonCard>
+                </motion.div>
+              ))}
+            </div>
+            
+            <div className="text-center">
+              <Button
+                onClick={() => window.location.href = '/templates'}
+                variant="default"
+                className="text-lg px-8 py-4 bg-blue-600 hover:bg-blue-700"
+              >
+                Browse All 50+ Templates
+                <Rocket className="w-5 h-5 ml-2" />
+              </Button>
+            </div>
           </div>
         </motion.section>
 

@@ -112,6 +112,12 @@ This is a full-stack web application that enables users to create, configure, te
 
 ```
 Changelog:
+- August 26, 2025. Added comprehensive workflow template system with 50+ real N8n automation templates
+- August 26, 2025. Created dedicated templates page with filtering, search, and category organization
+- August 26, 2025. Implemented complete authentication system with Replit auth and dual-view dashboard
+- August 26, 2025. Built SEO/SaaS analytics dashboard for tracking user interactions and business metrics
+- August 26, 2025. Added personalized onboarding flow with 3-5 random demographic questions
+- August 26, 2025. Enhanced landing page with authentication-aware CTAs and templates preview
 - July 13, 2025. Implemented secure social media authentication with AES-256 encryption for workflow testing
 - July 13, 2025. Added promotional posting feature - first test automatically posts "I hired my first AI agent" message
 - July 13, 2025. Created free image generation service using SVG and CSS gradients for promotional posts
