@@ -8,6 +8,7 @@ import Landing from "@/pages/landing";
 import WorkflowBuilder from "@/pages/workflow-builder";
 import Dashboard from "@/pages/dashboard";
 import Onboarding from "@/pages/onboarding";
+import Templates from "@/pages/templates";
 import WhatIsN8n from "@/pages/what-is-n8n";
 import AutomationGuide from "@/pages/automation-guide";
 import BlogAutomationContent from "@/pages/blog-automation-content";
@@ -23,6 +24,7 @@ function Router() {
       <Route path="/" component={Landing} />
       <Route path="/onboarding" component={Onboarding} />
       <Route path="/dashboard" component={Dashboard} />
+      <Route path="/templates" component={Templates} />
       <Route path="/builder" component={WorkflowBuilder} />
       <Route path="/workflow/:id" component={WorkflowBuilder} />
       <Route path="/what-is-n8n" component={WhatIsN8n} />
