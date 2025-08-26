@@ -16,16 +16,22 @@ import {
   Target,
   Rocket
 } from 'lucide-react';
+import { useEffect } from 'react';
+import { setPageMetadata } from '@/lib/seo';
 
 export default function WhatIsN8n() {
+  useEffect(() => {
+    setPageMetadata({
+      title: 'What is N8n? Automation for Content Creators | N8n AI Studio',
+      description: 'Learn how N8n automates posting, engagement, and analytics for YouTubers and music producers. Save 20+ hours weekly with AI workflows.',
+      keywords: ['n8n guide', 'workflow automation', 'creator automation', 'social media automation'],
+      ogTitle: 'What is N8n? Complete Guide for Creators',
+      ogDescription: 'Discover the automation platform powering modern creators. Build workflows, grow faster.',
+    });
+  }, []);
   return (
     <>
-      {/* SEO Meta Tags */}
-      <title>What is N8n? Complete Guide for Content Creators | N8n AI Studio</title>
-      <meta name="description" content="Learn how N8n workflow automation can transform your content creation process. Complete guide to N8n for YouTubers, music producers, and social media creators." />
-      <meta property="og:title" content="What is N8n? Automation Guide for Content Creators" />
-      <meta property="og:description" content="Discover how N8n automation workflows can save content creators 20+ hours weekly. Perfect for YouTubers and music producers." />
-      <meta name="keywords" content="N8n automation, workflow automation, content creator tools, YouTube automation, social media automation, N8n tutorial" />
+      {/* SEO handled via setPageMetadata */}
 
       <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 text-gray-100">
         {/* Navigation */}

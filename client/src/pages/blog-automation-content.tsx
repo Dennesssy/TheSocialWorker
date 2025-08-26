@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import { Link } from 'wouter';
 import { CentralNavigation } from '@/components/central-navigation';
+import { useEffect } from 'react';
+import { setPageMetadata } from '@/lib/seo';
 import { Button } from '@/components/ui/button';
 
 const benefits = [
@@ -68,6 +70,15 @@ const automationExamples = [
 ];
 
 export default function BlogAutomationContent() {
+  useEffect(() => {
+    setPageMetadata({
+      title: 'Maximize Content, Minimize Complacency | Creator Automation',
+      description: 'A practical guide to scaling content with N8n automation—save hours and grow engagement across social platforms.',
+      keywords: ['creator automation','content strategy','n8n workflows','social media growth'],
+      ogTitle: 'Maximize Content with Automation',
+      ogDescription: 'How top creators scale output and engagement using automation.',
+    });
+  }, []);
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 text-gray-100">
       <CentralNavigation />

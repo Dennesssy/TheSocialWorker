@@ -7,6 +7,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CentralNavigation } from '@/components/central-navigation';
 import { HexagonIcon, PolygonCard } from '@/components/polygon-card';
 import { useQuery } from '@tanstack/react-query';
+import { useEffect } from 'react';
+import { setPageMetadata } from '@/lib/seo';
 import { apiRequest } from '@/lib/queryClient';
 import { 
   BarChart3, 
@@ -55,6 +57,12 @@ interface AnalyticsData {
 }
 
 export default function Dashboard() {
+  useEffect(() => {
+    setPageMetadata({
+      title: 'Analytics Dashboard | N8n AI Studio',
+      description: 'Track performance, traffic sources, SEO metrics, and business KPIs for your automated content workflows.',
+    });
+  }, []);
   const { user, isLoading, isAuthenticated } = useAuth();
   const [viewMode, setViewMode] = useState<'dashboard' | 'website'>('dashboard');
   const [timeRange, setTimeRange] = useState('7d');

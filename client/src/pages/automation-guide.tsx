@@ -20,16 +20,22 @@ import {
   Target,
   Rocket
 } from 'lucide-react';
+import { useEffect } from 'react';
+import { setPageMetadata } from '@/lib/seo';
 
 export default function AutomationGuide() {
+  useEffect(() => {
+    setPageMetadata({
+      title: 'Content Creator Automation Guide | N8n AI Studio',
+      description: 'Step-by-step automation strategies for YouTubers and music producers. Save time and grow faster with N8n workflows.',
+      keywords: ['content automation guide','creator workflows','n8n strategies','social automation'],
+      ogTitle: 'Automation Guide for Creators',
+      ogDescription: 'Proven strategies to scale your content with automation.',
+    });
+  }, []);
   return (
     <>
-      {/* SEO Meta Tags */}
-      <title>Content Creator Automation Guide | How YouTubers & Producers Scale | N8n AI Studio</title>
-      <meta name="description" content="Complete automation guide for content creators. Learn how YouTubers and music producers are using workflow automation to save 20+ hours weekly and grow 3x faster." />
-      <meta property="og:title" content="Content Creator Automation Guide - Scale Your Content Empire" />
-      <meta property="og:description" content="Discover the automation strategies top creators use to grow their audience while saving 20+ hours weekly. Perfect for YouTubers and music producers." />
-      <meta name="keywords" content="content creator automation, YouTube automation workflows, music producer automation, social media automation guide, creator productivity" />
+      {/* SEO handled via setPageMetadata */}
 
       <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 text-gray-100">
         {/* Navigation */}

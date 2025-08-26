@@ -1,8 +1,12 @@
 import OpenAI from "openai";
 
-// the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
+// Require a valid API key in production to avoid unintended external calls
+const resolvedOpenAIKey = process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY_ENV_VAR;
+if (!resolvedOpenAIKey && process.env.NODE_ENV === 'production') {
+  throw new Error('OPENAI_API_KEY must be set in production');
+}
 const openai = new OpenAI({ 
-  apiKey: process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY_ENV_VAR || "default_key"
+  apiKey: resolvedOpenAIKey
 });
 
 export interface N8nWorkflowNode {

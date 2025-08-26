@@ -7,6 +7,8 @@ import { Label } from '@/components/ui/label';
 import { HexagonIcon, PolygonCard } from '@/components/polygon-card';
 import { useToast } from '@/hooks/use-toast';
 import { useMutation } from '@tanstack/react-query';
+import { useEffect } from 'react';
+import { setPageMetadata } from '@/lib/seo';
 import { apiRequest } from '@/lib/queryClient';
 import { 
   User, 
@@ -181,6 +183,12 @@ const questionPool: OnboardingQuestion[] = [
 ];
 
 export default function Onboarding() {
+  useEffect(() => {
+    setPageMetadata({
+      title: 'Onboarding — Personalize Your Automation | N8n AI Studio',
+      description: 'Answer a few questions so we can tailor workflow templates, tips, and recommendations to your content goals.',
+    });
+  }, []);
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, any>>({});
   const [selectedQuestions, setSelectedQuestions] = useState<OnboardingQuestion[]>([]);

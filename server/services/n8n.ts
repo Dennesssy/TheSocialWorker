@@ -1,3 +1,5 @@
+import { N8nWorkflowSchema } from '../../shared/schema';
+
 export interface N8nExecutionResult {
   success: boolean;
   executionId?: string;
@@ -27,15 +29,27 @@ export class N8nService {
 
   async createWorkflow(workflowData: any): Promise<{ id: string; url: string }> {
     try {
-      // Mock implementation - in reality this would call N8n API
-      const workflowId = `wf_${Date.now()}`;
-      
-      // Simulate API call delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
+      // Validate the workflow data against the schema
+      const validatedData = N8nWorkflowSchema.parse(workflowData);
+
+      // Make real API call to N8n
+      const response = await fetch(`${this.apiUrl}/workflows`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${this.apiKey}`
+        },
+        body: JSON.stringify(validatedData)
+      });
+
+      if (!response.ok) {
+        throw new Error(`N8n API error: ${response.statusText}`);
+      }
+
+      const result = await response.json();
       return {
-        id: workflowId,
-        url: `${this.apiUrl}/workflows/${workflowId}`
+        id: result.id,
+        url: `${this.apiUrl}/workflows/${result.id}`
       };
     } catch (error) {
       throw new Error(`Failed to create N8n workflow: ${error instanceof Error ? error.message : 'Unknown error'}`);

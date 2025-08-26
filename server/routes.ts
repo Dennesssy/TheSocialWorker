@@ -67,7 +67,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Onboarding endpoints
-  app.post('/api/onboarding', async (req, res) => {
+  app.post('/api/onboarding', isAuthenticated, async (req, res) => {
     try {
       const { answers, completedAt, sessionId } = req.body;
       
@@ -190,11 +190,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Social media credential endpoints
-  app.post('/api/auth/credentials', async (req, res) => {
+  app.post('/api/auth/credentials', isAuthenticated, async (req: any, res) => {
     try {
       const { userId, credentials } = req.body;
+      const authUserId = req.user?.claims?.sub;
+      if (!authUserId) {
+        return res.status(401).json({ error: 'Unauthorized' });
+      }
+      if (userId && userId !== authUserId) {
+        return res.status(403).json({ error: 'Forbidden: cannot modify another user' });
+      }
+      const effectiveUserId = authUserId;
       
-      if (!userId || !credentials) {
+      if (!credentials) {
         return res.status(400).json({ error: 'User ID and credentials required' });
       }
 
@@ -208,7 +216,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const encryptedCredentials = encryptCredentials(validCredentials);
       
       // Update user with encrypted credentials
-      const user = await storage.getUser(userId);
+      const user = await storage.getUser(effectiveUserId);
       if (!user) {
         return res.status(404).json({ error: 'User not found' });
       }
@@ -219,7 +227,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         socialMedia: encryptedCredentials
       };
 
-      await storage.updateUserCredentials(userId, updatedApiCredentials);
+      await storage.updateUserCredentials(effectiveUserId, updatedApiCredentials);
 
       // Return sanitized credentials (no tokens)
       const sanitizedCredentials = validCredentials.map(sanitizeCredentials);
@@ -235,9 +243,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/auth/credentials/:userId', async (req, res) => {
+  app.get('/api/auth/credentials/:userId', isAuthenticated, async (req: any, res) => {
     try {
       const { userId } = req.params;
+      const authUserId = req.user?.claims?.sub;
+      if (!authUserId) {
+        return res.status(401).json({ error: 'Unauthorized' });
+      }
+      if (userId !== authUserId) {
+        return res.status(403).json({ error: 'Forbidden: cannot view another user' });
+      }
       
       const user = await storage.getUser(userId);
       if (!user) {
@@ -261,17 +276,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Workflow testing with promotional post
-  app.post('/api/workflows/:id/test-with-promo', async (req, res) => {
+  app.post('/api/workflows/:id/test-with-promo', isAuthenticated, async (req: any, res) => {
     try {
       const workflowId = parseInt(req.params.id);
       const { userId } = req.body;
+      const authUserId = req.user?.claims?.sub;
+      if (!authUserId) {
+        return res.status(401).json({ error: 'Unauthorized' });
+      }
+      if (userId && userId !== authUserId) {
+        return res.status(403).json({ error: 'Forbidden: cannot act on behalf of another user' });
+      }
+      const effectiveUserId = authUserId;
 
       const workflow = await storage.getWorkflow(workflowId);
       if (!workflow) {
         return res.status(404).json({ error: 'Workflow not found' });
       }
 
-      const user = await storage.getUser(userId);
+      const user = await storage.getUser(effectiveUserId);
       if (!user) {
         return res.status(404).json({ error: 'User not found' });
       }
@@ -292,13 +315,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
         if (userCredentials && userCredentials.length > 0) {
           promotionalResults = await createPromotionalPost(
-            userId, 
+            effectiveUserId, 
             workflow.name, 
             userCredentials
           );
 
           // Mark user as having completed first test
-          await storage.updateUserFirstTest(userId, true);
+          await storage.updateUserFirstTest(effectiveUserId, true);
         }
       }
 
@@ -375,7 +398,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/workflows', async (req, res) => {
+  app.get('/api/workflows', isAuthenticated, async (req, res) => {
     try {
       const workflows = await storage.getAllWorkflows();
       res.json(workflows);
@@ -384,7 +407,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/workflows/:id', async (req, res) => {
+  app.get('/api/workflows/:id', isAuthenticated, async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       const workflow = await storage.getWorkflow(id);
@@ -397,7 +420,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch('/api/workflows/:id', async (req, res) => {
+  app.patch('/api/workflows/:id', isAuthenticated, async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       const updates = req.body;
@@ -409,7 +432,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Generate workflow from prompt
-  app.post('/api/workflows/generate', async (req, res) => {
+  app.post('/api/workflows/generate', isAuthenticated, async (req, res) => {
     try {
       console.log('Generating workflow with prompt:', req.body.prompt);
       const { prompt, name } = req.body;
@@ -454,7 +477,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Chat endpoints
-  app.get('/api/workflows/:id/chat', async (req, res) => {
+  app.get('/api/workflows/:id/chat', isAuthenticated, async (req, res) => {
     try {
       const workflowId = parseInt(req.params.id);
       const messages = await storage.getChatMessages(workflowId);
@@ -465,7 +488,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Workflow nodes endpoints
-  app.get('/api/workflows/:id/nodes', async (req, res) => {
+  app.get('/api/workflows/:id/nodes', isAuthenticated, async (req, res) => {
     try {
       const workflowId = parseInt(req.params.id);
       const nodes = await storage.getWorkflowNodes(workflowId);
@@ -475,7 +498,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch('/api/nodes/:id', async (req, res) => {
+  app.patch('/api/nodes/:id', isAuthenticated, async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       const updates = req.body;
@@ -487,7 +510,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Testing endpoints
-  app.post('/api/workflows/:id/test', async (req, res) => {
+  app.post('/api/workflows/:id/test', isAuthenticated, async (req, res) => {
     try {
       const workflowId = parseInt(req.params.id);
       const workflow = await storage.getWorkflow(workflowId);
@@ -517,7 +540,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/workflows/:id/test-results', async (req, res) => {
+  app.get('/api/workflows/:id/test-results', isAuthenticated, async (req, res) => {
     try {
       const workflowId = parseInt(req.params.id);
       const testResults = await storage.getTestResults(workflowId);
@@ -528,7 +551,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Deployment endpoints
-  app.post('/api/workflows/:id/deploy', async (req, res) => {
+  app.post('/api/workflows/:id/deploy', isAuthenticated, async (req, res) => {
     try {
       const workflowId = parseInt(req.params.id);
       const workflow = await storage.getWorkflow(workflowId);
@@ -578,7 +601,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/workflows/:id/deployment', async (req, res) => {
+  app.get('/api/workflows/:id/deployment', isAuthenticated, async (req, res) => {
     try {
       const workflowId = parseInt(req.params.id);
       const deployment = await storage.getDeployment(workflowId);
@@ -589,7 +612,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Validation endpoint
-  app.post('/api/workflows/:id/validate', async (req, res) => {
+  app.post('/api/workflows/:id/validate', isAuthenticated, async (req, res) => {
     try {
       const workflowId = parseInt(req.params.id);
       const workflow = await storage.getWorkflow(workflowId);

@@ -1,10 +1,28 @@
 import express, { type Request, Response, NextFunction } from "express";
+import helmet from "helmet";
+import rateLimit from "express-rate-limit";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+
+// Security headers
+app.use(
+  helmet({
+    contentSecurityPolicy: process.env.NODE_ENV === "production" ? undefined : false,
+  }),
+);
+
+// Basic rate limiting for all API routes
+const apiLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 100,
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+app.use("/api/", apiLimiter);
 
 app.use((req, res, next) => {
   const start = Date.now();
@@ -21,8 +39,11 @@ app.use((req, res, next) => {
     const duration = Date.now() - start;
     if (path.startsWith("/api")) {
       let logLine = `${req.method} ${path} ${res.statusCode} in ${duration}ms`;
-      if (capturedJsonResponse) {
-        logLine += ` :: ${JSON.stringify(capturedJsonResponse)}`;
+      // Avoid logging full response bodies to prevent leaking secrets
+      // Log shape/size instead for observability
+      if (capturedJsonResponse && typeof capturedJsonResponse === 'object') {
+        const keys = Object.keys(capturedJsonResponse);
+        logLine += ` :: keys=[${keys.slice(0, 5).join(',')}${keys.length > 5 ? ',…' : ''}]`;
       }
 
       if (logLine.length > 80) {

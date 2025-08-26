@@ -1,3 +1,5 @@
+import { N8nWorkflowSchema } from '../../../shared/schema';
+
 export interface PopularTemplate {
   id: string;
   name: string;
@@ -108,4 +110,8 @@ export function generatePromptSuggestions(): string[] {
     "Build a content creation pipeline that takes blog topics, generates SEO-optimized articles using AI, creates social media posts, and schedules them across platforms.",
     "Set up lead qualification automation that analyzes new form submissions, scores them using AI, and routes high-priority leads to sales team with personalized outreach."
   ];
+}
+
+export function validateWorkflow(workflow: any) {
+  return N8nWorkflowSchema.safeParse(workflow);
 }

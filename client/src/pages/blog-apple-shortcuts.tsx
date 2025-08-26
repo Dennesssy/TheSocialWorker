@@ -18,6 +18,8 @@ import {
 } from 'lucide-react';
 import { Link } from 'wouter';
 import { CentralNavigation } from '@/components/central-navigation';
+import { useEffect } from 'react';
+import { setPageMetadata } from '@/lib/seo';
 import { Button } from '@/components/ui/button';
 
 const shortcutExamples = [
@@ -103,6 +105,15 @@ const integrationSteps = [
 ];
 
 export default function BlogAppleShortcuts() {
+  useEffect(() => {
+    setPageMetadata({
+      title: 'Automate Content with Apple Shortcuts | Creator Guide',
+      description: 'Turn your iPhone into a content automation powerhouse. Essential Apple Shortcuts for posting, editing, and scheduling.',
+      keywords: ['apple shortcuts','ios automation','creator tools','social media automation'],
+      ogTitle: 'Apple Shortcuts for Creators',
+      ogDescription: 'One-tap content automation across platforms using iOS Shortcuts.',
+    });
+  }, []);
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 text-gray-100">
       <CentralNavigation />

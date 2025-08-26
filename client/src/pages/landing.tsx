@@ -25,6 +25,7 @@ import {
   Smartphone
 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
+import { setPageMetadata } from '@/lib/seo';
 
 export default function Landing() {
   const { isAuthenticated, isLoading, user } = useAuth();
@@ -39,6 +40,18 @@ export default function Landing() {
   ];
 
   useEffect(() => {
+    setPageMetadata({
+      title: 'N8n AI Studio — Automate Content Creation & Growth',
+      description: 'Automate posting, engagement, and analytics across YouTube, Instagram, TikTok, and more. Save 20+ hours weekly with AI-powered N8n workflows.',
+      keywords: [
+        'n8n automation',
+        'content creator automation',
+        'youtube automation',
+        'social media workflows',
+        'ai content automation'
+      ],
+    });
+
     const phrase = phrases[currentPhrase];
     let currentIndex = 0;
     

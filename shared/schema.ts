@@ -132,3 +132,21 @@ export type Deployment = typeof deployments.$inferSelect;
 export type InsertDeployment = z.infer<typeof insertDeploymentSchema>;
 export type TestResult = typeof testResults.$inferSelect;
 export type InsertTestResult = z.infer<typeof insertTestResultSchema>;
+
+// N8n Node Schema
+export const N8nNodeSchema = z.object({
+  type: z.string().regex(/^n8n\.nodes\./, 'Node type must start with "n8n.nodes."'),
+  parameters: z.object({
+    // Example parameters (customize based on actual node parameters)
+    webhookUrl: z.string().url().optional(),
+    // Add other parameters as needed
+  }),
+});
+
+export const N8nWorkflowSchema = z.object({
+  nodes: z.array(N8nNodeSchema),
+  // Add other workflow-level validations
+});
+
+export type N8nNode = z.infer<typeof N8nNodeSchema>;
+export type N8nWorkflow = z.infer<typeof N8nWorkflowSchema>;

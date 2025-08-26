@@ -1,7 +1,15 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { AlertCircle } from "lucide-react";
+import { useEffect } from 'react';
+import { setPageMetadata } from '@/lib/seo';
 
 export default function NotFound() {
+  useEffect(() => {
+    setPageMetadata({
+      title: '404 — Page Not Found | N8n AI Studio',
+      description: 'The page you are looking for does not exist. Navigate using the menu or return to the homepage.',
+    });
+  }, []);
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
       <Card className="w-full max-w-md mx-4">

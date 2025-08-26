@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { setPageMetadata } from '@/lib/seo';
 import { useParams } from 'wouter';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
@@ -7,6 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { PolygonCard, HexagonIcon, ChromeButton } from '@/components/polygon-card';
 import { CentralNavigation } from '@/components/central-navigation';
 import { SocialAuth } from '@/components/social-auth';
+import { WorkflowTemplates } from '@/components/workflow-templates';
 import { ModernChatAssistant } from '@/components/modern-chat-assistant';
 import { WorkflowCanvas } from '@/components/workflow-canvas';
 import { ConfigurationPanel } from '@/components/configuration-panel';
@@ -37,6 +39,13 @@ import {
 import type { Workflow, WorkflowNode } from '@shared/schema';
 
 export default function WorkflowBuilder() {
+  useEffect(() => {
+    setPageMetadata({
+      title: 'AI Workflow Builder | N8n AI Studio',
+      description: 'Describe what you want to automate and generate a complete N8n workflow with AI. Build, test, and deploy in minutes.',
+      keywords: ['n8n workflow builder','ai automation','generate workflow'],
+    });
+  }, []);
   const { id } = useParams<{ id?: string }>();
   const [prompt, setPrompt] = useState('');
   const [selectedNode, setSelectedNode] = useState<WorkflowNode | null>(null);
