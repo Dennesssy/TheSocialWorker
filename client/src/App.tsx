@@ -28,6 +28,7 @@ function Router() {
       <Route path="/workflow/:id" component={WorkflowBuilder} />
       <Route path="/what-is-n8n" component={WhatIsN8n} />
       <Route path="/automation-guide" component={AutomationGuide} />
+      <Route path="/templates" component={Templates} />
       <Route path="/blog/maximize-content-minimize-complacency" component={BlogAutomationContent} />
       <Route path="/blog/apple-shortcuts-automation" component={BlogAppleShortcuts} />
       <Route component={NotFound} />
